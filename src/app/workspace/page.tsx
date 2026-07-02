@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { demoBusiness, demoEnquiries, enquiryStatuses } from "@/lib/enquiry/demoData";
-import { loadEnquiries, resetEnquiries, saveEnquiries } from "@/lib/enquiry/store";
-import type { DemoEnquiry, EnquiryStatus } from "@/lib/enquiry/types";
+import { useEffect, useMemo, useState } from "react";
+import { scoreMissedLeads } from "@/lib/enquiry/auditScoring";
+import { demoBusiness, demoEnquiries, demoLearningEvents, enquiryStatuses } from "@/lib/enquiry/demoData";
+import { createLearningEvent } from "@/lib/enquiry/learningEvents";
+import { loadEnquiries, loadLearningEvents, resetEnquiries, saveEnquiries, saveLearningEvents } from "@/lib/enquiry/store";
+import type { DemoEnquiry, EnquiryStatus, LearningEvent, Outcome } from "@/lib/enquiry/types";
 
 const badge: Record<EnquiryStatus, string> = {
   New: "bg-blue-100 text-blue-800",
@@ -17,28 +19,54 @@ const badge: Record<EnquiryStatus, string> = {
 
 export default function WorkspacePage() {
   const [enquiries, setEnquiries] = useState<DemoEnquiry[]>(demoEnquiries);
+  const [learningEvents, setLearningEvents] = useState<LearningEvent[]>(demoLearningEvents);
+  const [selectedId, setSelectedId] = useState(demoEnquiries[0].id);
 
-  useEffect(() => setEnquiries(loadEnquiries()), []);
+  useEffect(() => {
+    setEnquiries(loadEnquiries());
+    setLearningEvents(loadLearningEvents());
+  }, []);
 
-  function changeStatus(id: string, status: EnquiryStatus) {
-    const updated = enquiries.map((item) => item.id === id ? { ...item, status } : item);
-    setEnquiries(updated);
-    saveEnquiries(updated);
-  }
-
+  const selected = enquiries.find((item) => item.id === selectedId) ?? enquiries[0];
+  const audit = useMemo(() => scoreMissedLeads(enquiries, demoBusiness.id), [enquiries]);
   const metrics = [
     ["Total enquiries", enquiries.length, "metrics-total-enquiries"],
     ["Qualified leads", enquiries.filter((item) => item.status === "Qualified").length, "metrics-qualified-leads"],
     ["Needs reply", enquiries.filter((item) => ["New", "Drafted"].includes(item.status)).length, "metrics-needs-reply"],
-    ["High urgency", enquiries.filter((item) => item.urgency === "High" && item.status !== "Closed" && item.status !== "Spam").length, "metrics-high-urgency"],
+    ["High urgency", enquiries.filter((item) => item.urgency === "High" && !["Closed", "Spam"].includes(item.status)).length, "metrics-high-urgency"],
   ] as const;
+
+  function updateEnquiry(id: string, change: Partial<DemoEnquiry>) {
+    const updated = enquiries.map((item) => item.id === id ? { ...item, ...change } : item);
+    setEnquiries(updated);
+    saveEnquiries(updated);
+  }
+
+  function approveReply() {
+    if (!selected) return;
+    const approvedReply = selected.ownerEdit.trim() || selected.draftReply;
+    const event = createLearningEvent(selected, approvedReply);
+    updateEnquiry(selected.id, { approvedReply, ownerEdit: approvedReply, status: "Qualified" });
+    if (event) {
+      const updatedEvents = [event, ...learningEvents];
+      setLearningEvents(updatedEvents);
+      saveLearningEvents(updatedEvents);
+    }
+  }
+
+  function resetDemo() {
+    const reset = resetEnquiries();
+    setEnquiries(reset);
+    setLearningEvents(demoLearningEvents);
+    setSelectedId(reset[0].id);
+  }
 
   return (
     <main data-testid="workspace-page" className="mx-auto max-w-6xl px-5 py-12">
       <div className="flex flex-wrap items-end justify-between gap-5">
-        <div><p className="text-sm font-bold uppercase tracking-widest text-teal-700">Demo workspace</p><h1 className="mt-2 text-4xl font-black">Today&apos;s enquiries</h1></div>
+        <div><p className="text-sm font-bold uppercase tracking-widest text-teal-700">Demo command center</p><h1 className="mt-2 text-4xl font-black">Enquiry operating system</h1><p className="mt-2 text-stone-600">Classify → draft → edit → approve → learn</p></div>
         <div className="flex gap-3">
-          <button type="button" onClick={() => setEnquiries(resetEnquiries())} className="rounded-lg border border-stone-300 px-4 py-3 font-semibold hover:bg-white">Reset demo</button>
+          <button type="button" onClick={resetDemo} className="rounded-lg border border-stone-300 px-4 py-3 font-semibold hover:bg-white">Reset demo</button>
           <Link data-testid="new-enquiry-link" href="/enquiries/new" className="rounded-lg bg-teal-800 px-5 py-3 font-bold text-white hover:bg-teal-700">Create enquiry</Link>
         </div>
       </div>
@@ -46,7 +74,7 @@ export default function WorkspacePage() {
       <section className="mt-10 rounded-2xl border border-stone-200 bg-white p-6">
         <p className="text-sm text-stone-500">Demo business profile</p>
         <h2 className="mt-1 text-xl font-bold">{demoBusiness.name}</h2>
-        <p className="mt-1 text-stone-600">{demoBusiness.service} · {demoBusiness.tone} reply tone</p>
+        <p className="mt-1 text-stone-600">{demoBusiness.type} · {demoBusiness.tone} tone · {demoBusiness.bookingMethod}</p>
       </section>
 
       <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Enquiry metrics">
@@ -59,30 +87,93 @@ export default function WorkspacePage() {
 
       <section className="mt-10">
         <h2 className="text-2xl font-bold">Recent enquiries</h2>
-        {enquiries.length ? (
-          <div className="mt-4 overflow-x-auto rounded-2xl border border-stone-200 bg-white">
-            <table data-testid="recent-enquiries-table" className="w-full min-w-[800px] text-left">
-              <thead className="bg-stone-100 text-sm text-stone-600"><tr>{["Customer", "Channel", "Intent", "Lead", "Urgency", "Status"].map((heading) => <th key={heading} className="px-5 py-4 font-semibold">{heading}</th>)}</tr></thead>
-              <tbody>{enquiries.map((item) => (
-                <tr key={item.id} className="border-t border-stone-100">
-                  <td className="px-5 py-4 font-semibold">{item.name}</td>
-                  <td className="px-5 py-4">{item.channel}</td>
-                  <td className="px-5 py-4 capitalize">{item.intent.replace("_", " ")}</td>
-                  <td className="px-5 py-4 capitalize">{item.quality}</td>
-                  <td className="px-5 py-4">{item.urgency}</td>
-                  <td className="px-5 py-4">
-                    <span className={`mr-2 inline-block rounded-full px-2 py-1 text-xs font-bold ${badge[item.status]}`}>{item.status}</span>
-                    <select data-testid="status-select" aria-label={`Status for ${item.name}`} value={item.status} onChange={(event) => changeStatus(item.id, event.target.value as EnquiryStatus)} className="rounded-md border border-stone-300 bg-white px-2 py-2 text-sm">
-                      {enquiryStatuses.map((status) => <option key={status} data-testid={status === "Qualified" ? "status-qualified-option" : undefined}>{status}</option>)}
-                    </select>
-                  </td>
-                </tr>
-              ))}</tbody>
-            </table>
-          </div>
-        ) : (
-          <div className="mt-4 rounded-2xl border border-dashed border-stone-300 p-10 text-center"><p>No enquiries yet.</p><Link href="/enquiries/new" className="mt-3 inline-block font-bold text-teal-700">Create the first enquiry</Link></div>
-        )}
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+          <table data-testid="recent-enquiries-table" className="w-full min-w-[800px] text-left">
+            <thead className="bg-stone-100 text-sm text-stone-600"><tr>{["Customer", "Channel", "Intent", "Lead", "Urgency", "Status"].map((heading) => <th key={heading} className="px-5 py-4 font-semibold">{heading}</th>)}</tr></thead>
+            <tbody>{enquiries.map((item) => (
+              <tr key={item.id} className="border-t border-stone-100">
+                <td className="px-5 py-4 font-semibold">{item.name}</td><td className="px-5 py-4">{item.channel}</td>
+                <td className="px-5 py-4 capitalize">{item.intent.replace("_", " ")}</td><td className="px-5 py-4 capitalize">{item.quality}</td><td className="px-5 py-4">{item.urgency}</td>
+                <td className="px-5 py-4">
+                  <span className={`mr-2 inline-block rounded-full px-2 py-1 text-xs font-bold ${badge[item.status]}`}>{item.status}</span>
+                  <select data-testid="status-select" aria-label={`Status for ${item.name}`} value={item.status} onChange={(event) => updateEnquiry(item.id, { status: event.target.value as EnquiryStatus })} className="rounded-md border border-stone-300 bg-white px-2 py-2 text-sm">
+                    {enquiryStatuses.map((status) => <option key={status} data-testid={status === "Qualified" ? "status-qualified-option" : undefined}>{status}</option>)}
+                  </select>
+                </td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section data-testid="enquiry-inbox-section" className="mt-12">
+        <div><p className="text-sm font-bold uppercase tracking-widest text-teal-700">Workflow moat</p><h2 className="mt-1 text-2xl font-bold">Enquiry inbox</h2></div>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          {enquiries.map((item) => (
+            <article data-testid="enquiry-row" key={item.id} className={`rounded-2xl border bg-white p-5 ${selected?.id === item.id ? "border-teal-700 ring-1 ring-teal-700" : "border-stone-200"}`}>
+              <div className="flex items-start justify-between gap-4"><div><h3 className="font-bold">{item.name}</h3><p className="mt-1 text-sm text-stone-600">{item.channel} · {item.intent.replace("_", " ")} · {item.urgency}</p></div><span className={`rounded-full px-2 py-1 text-xs font-bold ${badge[item.status]}`}>{item.status}</span></div>
+              <p className="mt-4 text-sm">Estimated value: <strong>₹{item.estimatedValue.toLocaleString("en-IN")}</strong></p>
+              {item.riskFlags.length > 0 && <div data-testid="enquiry-risk-badge" className="mt-3 inline-block rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-800">{item.riskFlags.length} risk flag{item.riskFlags.length > 1 ? "s" : ""}</div>}
+              <button data-testid="open-enquiry-detail-button" type="button" onClick={() => setSelectedId(item.id)} className="mt-4 block rounded-lg border border-teal-700 px-4 py-2 font-bold text-teal-800">Open detail</button>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {selected && <section data-testid="enquiry-detail-panel" className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
+        <div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-sm font-bold uppercase tracking-widest text-teal-700">Selected enquiry</p><h2 className="mt-1 text-3xl font-black">{selected.name}</h2></div><span className={`rounded-full px-3 py-1 text-sm font-bold ${badge[selected.status]}`}>{selected.status}</span></div>
+
+        <div className="mt-7 grid gap-5 lg:grid-cols-2">
+          <article data-testid="original-message-panel" className="rounded-xl bg-stone-100 p-5"><h3 className="font-bold">Original message</h3><p className="mt-3 leading-7">{selected.message}</p></article>
+          <article data-testid="classification-rationale" className="rounded-xl bg-amber-100 p-5"><h3 className="font-bold">Classification rationale</h3><p className="mt-3 capitalize">{selected.intent.replace("_", " ")} intent · {selected.quality} lead · {selected.urgency} urgency</p><ul data-testid="matched-rules-list" className="mt-3 list-disc space-y-1 pl-5">{selected.matchedRules.map((rule) => <li key={rule}>{rule}</li>)}</ul></article>
+        </div>
+
+        <div className="mt-5 grid gap-5 lg:grid-cols-2">
+          <article className="rounded-xl border border-stone-200 p-5"><h3 className="font-bold">Risk and trust review</h3><div data-testid="risk-flags-list" className="mt-3 space-y-2">{selected.riskFlags.length ? selected.riskFlags.map((flag) => <p key={flag.id} className="rounded-lg bg-red-50 p-3 text-sm text-red-900"><strong>{flag.label}:</strong> {flag.reason}</p>) : <p className="text-stone-600">No risk flags detected.</p>}</div>{selected.riskFlags.length > 0 && <p data-testid="owner-review-required" className="mt-3 font-bold text-red-800">Owner review required before approval. Nothing is auto-sent.</p>}</article>
+          <article data-testid="follow-up-recommendation" className="rounded-xl border border-stone-200 p-5"><h3 className="font-bold">Follow-up recommendation</h3><p className="mt-3 leading-7">{selected.followUpRecommendation}</p></article>
+        </div>
+
+        <article data-testid="draft-reply-panel" className="mt-5 rounded-xl bg-teal-950 p-5 text-white"><h3 className="font-bold">Deterministic draft reply</h3><p className="mt-3 leading-7 text-teal-50">{selected.draftReply}</p><p className="mt-3 text-xs text-teal-200">Demo only · owner approval required · no external message is sent</p></article>
+
+        <label className="mt-5 block font-bold">Owner edit<textarea data-testid="owner-edit-textarea" value={selected.ownerEdit} onChange={(event) => updateEnquiry(selected.id, { ownerEdit: event.target.value })} className="mt-2 min-h-36 w-full rounded-xl border border-stone-300 p-4 font-normal" /></label>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <button data-testid="approve-reply-button" type="button" onClick={approveReply} className="rounded-lg bg-teal-800 px-5 py-3 font-bold text-white">Approve reply</button>
+          <label className="font-semibold">Outcome<select data-testid="outcome-select" value={selected.outcome} onChange={(event) => updateEnquiry(selected.id, { outcome: event.target.value as Outcome })} className="ml-2 rounded-lg border border-stone-300 bg-white px-3 py-3">{["Pending", "Booked", "Won", "Lost", "No response"].map((outcome) => <option key={outcome}>{outcome}</option>)}</select></label>
+        </div>
+        {selected.approvedReply && <article data-testid="approved-reply-panel" className="mt-5 rounded-xl bg-emerald-100 p-5 text-emerald-950"><h3 className="font-bold">Approved reply</h3><p className="mt-3 leading-7">{selected.approvedReply}</p><p className="mt-3 text-sm font-semibold">Approval recorded locally. No message was sent.</p></article>}
+      </section>}
+
+      <section data-testid="learning-log-section" className="mt-12">
+        <p className="text-sm font-bold uppercase tracking-widest text-teal-700">Data moat</p><h2 className="mt-1 text-2xl font-bold">Learning log</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">{learningEvents.map((event) => <article data-testid="learning-event-card" key={event.id} className="rounded-2xl border border-stone-200 bg-white p-5"><p data-testid="learned-pattern" className="font-bold text-teal-800">{event.pattern}</p><div className="mt-4 grid gap-3 text-sm"><p data-testid="learning-before-text"><strong>Before:</strong> {event.beforeText}</p><p data-testid="learning-after-text"><strong>After:</strong> {event.afterText}</p></div><p className="mt-3 text-sm text-stone-600">{event.impact}</p></article>)}</div>
+      </section>
+
+      <section data-testid="business-memory-panel" className="mt-12 rounded-2xl bg-amber-100 p-7">
+        <p className="text-sm font-bold uppercase tracking-widest text-amber-900">Business memory</p><h2 className="mt-1 text-2xl font-bold">What EnquiryOS has learned</h2>
+        <dl className="mt-5 grid gap-4 md:grid-cols-2">
+          <div data-testid="business-memory-tone"><dt className="text-sm text-stone-600">Preferred tone</dt><dd className="font-bold capitalize">{demoBusiness.tone}</dd></div>
+          <div data-testid="business-memory-pricing-style"><dt className="text-sm text-stone-600">Pricing style</dt><dd className="font-bold">{demoBusiness.pricingStyle}</dd></div>
+          <div data-testid="business-memory-cta"><dt className="text-sm text-stone-600">Preferred CTA</dt><dd className="font-bold">{demoBusiness.preferredCTA}</dd></div>
+          <div data-testid="business-memory-follow-up-style"><dt className="text-sm text-stone-600">Follow-up style</dt><dd className="font-bold">Fast for hot leads; owner-reviewed for risk</dd></div>
+          <div><dt className="text-sm text-stone-600">Repeated objections</dt><dd className="font-bold">Price clarity and available booking slots</dd></div>
+          <div data-testid="business-memory-best-pattern"><dt className="text-sm text-stone-600">Best-performing reply pattern</dt><dd className="font-bold">{learningEvents[0]?.pattern ?? "No owner edits learned yet"}</dd></div>
+        </dl>
+      </section>
+
+      <section data-testid="moat-evidence-dashboard" className="mt-12">
+        <h2 className="text-2xl font-bold">Moat evidence dashboard</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <article data-testid="workflow-moat-card" className="rounded-2xl bg-teal-950 p-5 text-white"><p className="text-sm text-teal-200">Workflow moat</p><p className="mt-2 text-3xl font-black">{new Set(enquiries.map((item) => item.status)).size}</p><p className="mt-2 text-sm">active lifecycle stages</p></article>
+          <article data-testid="data-moat-card" className="rounded-2xl bg-blue-950 p-5 text-white"><p className="text-sm text-blue-200">Data moat</p><p className="mt-2 text-3xl font-black">{learningEvents.length}</p><p className="mt-2 text-sm">owner-approved learning events</p></article>
+          <article data-testid="trust-moat-card" className="rounded-2xl bg-red-950 p-5 text-white"><p className="text-sm text-red-200">Trust moat</p><p className="mt-2 text-3xl font-black">{enquiries.filter((item) => item.riskFlags.length).length}</p><p className="mt-2 text-sm">enquiries requiring risk review</p></article>
+          <article data-testid="distribution-moat-card" className="rounded-2xl bg-amber-900 p-5 text-white"><p className="text-sm text-amber-100">Distribution moat</p><p className="mt-2 text-3xl font-black">{audit.findings.length}</p><p className="mt-2 text-sm">lead-leakage opportunities found</p></article>
+        </div>
+      </section>
+
+      <section data-testid="missed-lead-audit-section" className="mt-12 rounded-2xl border border-stone-200 bg-white p-7">
+        <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-sm font-bold uppercase tracking-widest text-teal-700">Distribution moat</p><h2 className="mt-1 text-2xl font-bold">Missed-lead audit</h2></div><div data-testid="audit-score" className="text-right"><p className="text-sm text-stone-600">Demo audit score</p><p className="text-4xl font-black">{audit.score}/100</p></div></div>
+        <div className="mt-5 grid gap-4 sm:grid-cols-3"><p data-testid="unanswered-high-intent-count" className="rounded-xl bg-stone-100 p-4"><strong>{audit.unansweredHighIntent}</strong><br />unanswered high-intent</p><p data-testid="overdue-follow-up-count" className="rounded-xl bg-stone-100 p-4"><strong>{audit.overdueFollowUps}</strong><br />overdue follow-ups</p><p className="rounded-xl bg-stone-100 p-4"><strong>{audit.averageResponseDelay} min</strong><br />average response delay</p></div>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">{audit.findings.map((finding) => <article data-testid="audit-finding-card" key={finding.id} className="rounded-xl border border-stone-200 p-5"><p className="font-bold capitalize">{finding.type.replaceAll("_", " ")}</p><p className="mt-2 text-stone-600">{finding.evidence}</p><p data-testid="audit-recommendation" className="mt-3 font-semibold text-teal-800">{finding.recommendation}</p></article>)}</div>
       </section>
     </main>
   );

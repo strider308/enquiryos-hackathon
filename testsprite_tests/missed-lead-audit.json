@@ -1,0 +1,12 @@
+{
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
+  "type": "frontend",
+  "name": "Missed-lead audit",
+  "description": "Verify the workspace exposes deterministic lead-leakage findings and fixes.",
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Visit /workspace and confirm workspace-page is visible." },
+    { "type": "assertion", "description": "Confirm missed-lead-audit-section, audit-score, and at least one audit-finding-card are visible." },
+    { "type": "assertion", "description": "Confirm audit-recommendation, unanswered-high-intent-count, and overdue-follow-up-count are visible." }
+  ]
+}

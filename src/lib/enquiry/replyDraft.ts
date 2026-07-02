@@ -11,7 +11,7 @@ const responses = {
   general: "Thanks for getting in touch with us.",
 };
 
-export function generateReplyDraft(input: EnquiryInput, classification: Classification, business: BusinessProfile): string {
+export function generateReplyDraft(input: EnquiryInput, classification: Classification, business: Pick<BusinessProfile, "name" | "tone">): string {
   if (classification.intent === "spam") return responses.spam;
   const greeting = business.tone === "professional" ? `Hello ${input.customerName},` : `Hi ${input.customerName},`;
   const question = classification.missingInfo.length

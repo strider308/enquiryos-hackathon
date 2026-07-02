@@ -33,13 +33,13 @@ describe("enquiry classification", () => {
   it("generates an intent-aware reply draft", () => {
     const input = enquiry("Can I get your pricing?", { budgetTimeline: "Next month" });
     const classification = classifyEnquiry(input);
-    expect(generateReplyDraft(input, classification, { name: "Juniper Studio", service: "Design", tone: "friendly" })).toContain("help with pricing");
+    expect(generateReplyDraft(input, classification, { name: "Juniper Studio", tone: "friendly" })).toContain("help with pricing");
   });
 
   it("asks for missing information", () => {
     const input = enquiry("I want to buy a service");
     const classification = classifyEnquiry(input);
     expect(classification.missingInfo).toContain("budget or timeline");
-    expect(generateReplyDraft(input, classification, { name: "Juniper Studio", service: "Design", tone: "friendly" })).toContain("Could you share");
+    expect(generateReplyDraft(input, classification, { name: "Juniper Studio", tone: "friendly" })).toContain("Could you share");
   });
 });

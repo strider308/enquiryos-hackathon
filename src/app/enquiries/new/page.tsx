@@ -5,6 +5,8 @@ import Link from "next/link";
 import { classifyEnquiry } from "@/lib/enquiry/classifier";
 import { demoBusiness } from "@/lib/enquiry/demoData";
 import { generateReplyDraft } from "@/lib/enquiry/replyDraft";
+import { recommendFollowUp } from "@/lib/enquiry/followUps";
+import { detectRiskFlags } from "@/lib/enquiry/riskFlags";
 import { addEnquiry } from "@/lib/enquiry/store";
 import type { Channel, Classification, EnquiryInput, Urgency } from "@/lib/enquiry/types";
 
@@ -26,16 +28,32 @@ export default function NewEnquiryPage() {
     setErrors(validation);
     if (validation.length) { setResult(undefined); return; }
     const classification = classifyEnquiry(input);
-    const saved = addEnquiry({
+    const reply = generateReplyDraft(input, classification, demoBusiness);
+    const riskFlags = detectRiskFlags(input.message);
+    const enquiry = {
       id: crypto.randomUUID(),
+      businessId: demoBusiness.id,
       name: input.customerName.trim(),
       channel: input.channel,
+      message: input.message.trim(),
+      status: classification.intent === "spam" ? "Spam" as const : riskFlags.length ? "Needs Human" as const : "Drafted" as const,
       intent: classification.intent,
       quality: classification.leadQuality,
       urgency: classification.urgency,
-      status: classification.intent === "spam" ? "Spam" : "Drafted",
-    });
-    setResult({ classification, reply: generateReplyDraft(input, classification, demoBusiness), saved });
+      estimatedValue: classification.leadQuality === "hot" ? 75000 : classification.leadQuality === "warm" ? 35000 : 0,
+      createdAt: new Date().toISOString(),
+      responseDelayMinutes: 0,
+      riskFlags,
+      draftReply: reply,
+      ownerEdit: reply,
+      approvedReply: "",
+      followUpRecommendation: "",
+      outcome: "Pending" as const,
+      matchedRules: [`${classification.intent.replace("_", " ")} keyword rule`, `${classification.urgency} urgency`, `${classification.leadQuality} lead quality`],
+    };
+    enquiry.followUpRecommendation = recommendFollowUp(enquiry);
+    const saved = addEnquiry(enquiry);
+    setResult({ classification, reply, saved });
   }
 
   const field = "mt-2 w-full rounded-lg border border-stone-300 bg-white px-4 py-3 focus:border-teal-700";

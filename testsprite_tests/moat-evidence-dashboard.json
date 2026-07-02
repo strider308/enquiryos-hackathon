@@ -1,0 +1,12 @@
+{
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
+  "type": "frontend",
+  "name": "Moat evidence dashboard",
+  "description": "Verify all four hackathon moat proofs are visible in the owner workspace.",
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Visit /workspace and confirm workspace-page is visible." },
+    { "type": "assertion", "description": "Confirm moat-evidence-dashboard and workflow-moat-card are visible." },
+    { "type": "assertion", "description": "Confirm data-moat-card, trust-moat-card, and distribution-moat-card are visible." }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
+  "type": "frontend",
+  "name": "Enquiry detail approval and learning",
+  "description": "Verify the owner can inspect, edit, approve, and create visible business learning.",
+  "priority": "p0",
+  "planSteps": [
+    { "type": "action", "description": "Visit /workspace and confirm workspace-page, recent-enquiries-table, and enquiry-inbox-section are visible." },
+    { "type": "action", "description": "Click the first open-enquiry-detail-button." },
+    { "type": "assertion", "description": "Confirm enquiry-detail-panel, original-message-panel, classification-rationale, and draft-reply-panel are visible." },
+    { "type": "action", "description": "Replace owner-edit-textarea with 'Your project starts at ₹75,000. Reply to book a discovery call this week.' and click approve-reply-button." },
+    { "type": "assertion", "description": "Confirm approved-reply-panel, learning-log-section, and at least one learning-event-card are visible." }
+  ]
+}

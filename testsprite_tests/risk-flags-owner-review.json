@@ -1,0 +1,13 @@
+{
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
+  "type": "frontend",
+  "name": "Risk flags require owner review",
+  "description": "Verify risky enquiries expose visible review evidence and remain owner-controlled.",
+  "priority": "p0",
+  "planSteps": [
+    { "type": "action", "description": "Visit /workspace and confirm workspace-page and enquiry-risk-badge are visible." },
+    { "type": "action", "description": "Click the open-enquiry-detail-button in a row that shows enquiry-risk-badge." },
+    { "type": "assertion", "description": "Confirm enquiry-detail-panel, risk-flags-list, owner-review-required, and draft-reply-panel are visible." },
+    { "type": "assertion", "description": "Confirm trust-moat-card is visible and the draft panel contains owner approval required or no external message is sent." }
+  ]
+}

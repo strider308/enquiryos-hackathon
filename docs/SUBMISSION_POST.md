@@ -9,6 +9,8 @@ Demo: `demo.mp4 / <video link>`
 
 EnquiryOS turns messy business enquiries into structured leads, urgency labels, and ready-to-send replies. The demo captures a customer message, classifies intent and lead quality, drafts a response, persists the enquiry locally, and lets the owner update its status while dashboard metrics react.
 
+EnquiryOS is positioned as an enquiry operating system, not a generic chatbot. The demo proves a moat-driven workflow: classify, draft, edit, approve, and learn from each owner-approved reply. TestSprite verifies the live production app, and `LOOP.md` records the real build/test/fix process.
+
 ## Build loop:
 
 Codex built the scoped Next.js application and validated it locally. The app was deployed to Vercel, then TestSprite exercised the production landing, enquiry, validation, and dashboard flows. Every iteration is recorded in `LOOP.md`.

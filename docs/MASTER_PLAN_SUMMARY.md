@@ -1,0 +1,83 @@
+# EnquiryOS Hackathon Edition — Master Plan Summary
+
+## North star
+
+The goal is not to migrate the full private EnquiryOS roadmap. This public hackathon edition proves a focused idea: every customer enquiry becomes a structured workflow, and every owner-approved reply can make the system more business-specific.
+
+## Product positioning
+
+EnquiryOS is not a generic chatbot. It is an enquiry operating system for missed-lead recovery, owner-approved replies, and explainable business learning. The owner stays in control, especially when a message contains risk.
+
+## Core workflow
+
+`classify → draft → edit → approve → learn`
+
+- **Classify:** identify intent, urgency, lead quality, matched rules, and risk.
+- **Draft:** create a deterministic, explainable reply and next step.
+- **Edit:** let the owner add business context or correct the draft.
+- **Approve:** record the final reply locally; nothing is auto-sent.
+- **Learn:** turn meaningful owner edits into visible learning events and business memory.
+
+## Scope
+
+In scope:
+
+- landing page
+- demo workspace
+- enquiry inbox and detail
+- deterministic classification and draft reply
+- owner edit and approval
+- learning log and business memory
+- risk flags
+- moat evidence dashboard
+- missed-lead audit
+- TestSprite loop evidence
+
+Out of scope:
+
+- real WhatsApp or Instagram integrations
+- billing
+- production authentication
+- real CRM sync
+- external AI APIs
+- private EnquiryOS roadmap migration
+
+## Moat strategy
+
+- **Workflow moat:** structured intake, classification, owner review, approval, outcome, and follow-up.
+- **Data moat:** owner edits become explainable learning events and reusable business memory.
+- **Trust moat:** risky language is flagged and requires human review before approval.
+- **Distribution moat:** the missed-lead audit makes lead leakage visible and recommends fixes.
+
+Future moats—ecosystem, network, scale, and physical infrastructure—are intentionally outside this hackathon scope.
+
+## TestSprite loop strategy
+
+- TestSprite validates the live deployed app, not localhost.
+- `LOOP.md` records actual agent, test, failure, and fix iterations.
+- Plans use positive visible assertions and stable `data-testid` selectors.
+- The original validation verdict mismatch remains documented transparently.
+- A minimal validation plan passed and provides reliable visible evidence.
+
+## Demo script
+
+1. Start on the landing page.
+2. Open the workspace.
+3. Open a high-intent enquiry.
+4. Show classification and the draft reply.
+5. Edit and approve the reply.
+6. Show the learning log and business memory.
+7. Show the missed-lead audit.
+8. Open the Loop Evidence Center.
+
+## Final acceptance checklist
+
+- [x] Live URL works
+- [ ] Public repository URL added
+- [x] README complete
+- [x] LOOP.md complete
+- [x] Existing TestSprite evidence recorded
+- [ ] New moat-driven TestSprite plans deployed and run
+- [x] Final local validation passes
+- [x] No secrets committed
+- [x] Demo video is explicitly pending

@@ -55,6 +55,14 @@ const loops = [
   ["Loop 004", "First live TestSprite core-flow pass"],
   ["Loop 005", "Remaining suite and blocked validation verdict diagnosis"],
   ["Loop 006", "Minimal validation plan passed and isolated the mismatch"],
+  ["Loop 007", "Loop Evidence Center deployed and passed 13/13 TestSprite steps"],
+];
+
+const pendingPlans = [
+  "Enquiry detail approval learning",
+  "Risk flags owner review",
+  "Moat evidence dashboard",
+  "Missed-lead audit",
 ];
 
 export default function LoopEvidencePage() {
@@ -106,6 +114,12 @@ export default function LoopEvidencePage() {
         <ol className="mt-5 grid gap-3 md:grid-cols-2">
           {loops.map(([loop, summary]) => <li key={loop} className="rounded-xl border border-stone-200 bg-white p-5"><span className="font-bold text-teal-800">{loop}</span><p className="mt-1 text-stone-600">{summary}</p></li>)}
         </ol>
+      </section>
+
+      <section className="mt-12 rounded-2xl border border-dashed border-stone-300 p-7">
+        <h2 className="text-2xl font-bold">Next verification loop</h2>
+        <p className="mt-2 text-stone-600">Moat-driven plans are ready locally and remain pending until deployment and real TestSprite runs.</p>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2">{pendingPlans.map((plan) => <li key={plan} className="rounded-xl bg-white p-4"><span className="mr-2 rounded-full bg-amber-100 px-2 py-1 text-xs font-bold text-amber-900">Pending</span>{plan}</li>)}</ul>
       </section>
 
       <section className="mt-12 rounded-2xl bg-white p-7">

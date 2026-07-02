@@ -19,6 +19,57 @@ Judges can inspect the live Codex/TestSprite verification story at:
 
 https://enquiryos-hackathon.vercel.app/loop
 
+## Product thesis
+
+EnquiryOS Hackathon Edition is a lightweight enquiry operating system for small businesses. It turns messy DMs, forms, and WhatsApp-style messages into a structured workflow:
+
+`classify → draft → edit → approve → learn`
+
+This hackathon edition is intentionally not a full CRM, not a WhatsApp bot, and not a generic chatbot. It is a focused demo showing how every enquiry can become a workflow, and every owner-approved edit can become business memory.
+
+## What the demo proves
+
+- A business can review enquiries in one place.
+- Enquiries are classified by intent, urgency, and risk.
+- The system drafts a reply deterministically.
+- The owner can edit and approve the reply.
+- Owner edits generate learning events.
+- Business memory shows what the system has learned.
+- Risk flags require owner review.
+- The missed-lead audit shows how EnquiryOS can become an acquisition tool.
+- TestSprite verifies live product behavior against the deployed app.
+
+## Implemented moat proofs
+
+| Moat | Hackathon implementation | Visible proof |
+|---|---|---|
+| Workflow moat | Structured enquiry lifecycle from intake to approval/outcome | Inbox, detail panel, statuses, follow-up recommendations |
+| Data moat | Owner edits become learning events | Learning log and business memory |
+| Trust moat | Risk flags require owner review | Risk badges, owner-review-required state |
+| Distribution moat | Missed-lead audit exposes lead leakage | Audit score, findings, recommendations |
+
+## What is intentionally mocked or deterministic
+
+- No real WhatsApp, Instagram, email, or CRM integration.
+- No production auth or billing.
+- No external AI API dependency.
+- Classification, risk flags, reply drafts, learning events, and audit scoring are deterministic for reliability and TestSprite testability.
+- Data is demo/localStorage-backed for the hackathon edition.
+
+## Demo path for judges
+
+1. Open the live URL.
+2. Open the demo workspace.
+3. Review the enquiry inbox.
+4. Open an enquiry detail.
+5. Review classification, matched rules, risk flags, and draft reply.
+6. Edit and approve the reply.
+7. Confirm a learning event appears.
+8. Review business memory.
+9. Review the moat evidence dashboard.
+10. Review the missed-lead audit.
+11. Open the Loop Evidence Center to see TestSprite proof.
+
 ## What It Does
 
 - Captures enquiries from common business channels
@@ -27,6 +78,10 @@ https://enquiryos-hackathon.vercel.app/loop
 - Tracks enquiry status
 - Updates dashboard metrics as statuses change
 - Stores demo data locally for the session
+- Supports owner edit, approval, and outcome capture
+- Turns owner edits into a visible learning log and business memory
+- Flags risky messages for owner review
+- Audits missed high-intent leads and overdue follow-ups
 
 This public hackathon build uses no external AI API, backend, login, or database.
 
@@ -68,6 +123,19 @@ Production URL: https://enquiryos-hackathon.vercel.app
 
 The original validation plan remains marked blocked because that is the actual TestSprite verdict. Its assertions and observed app behavior passed; the minimal plan provides separate passing evidence for the same visible validation behavior.
 
+### Pending moat-driven TestSprite plans
+
+- `enquiry-detail-approval-learning.json` — Pending deployment and run
+- `risk-flags-owner-review.json` — Pending deployment and run
+- `moat-evidence-dashboard.json` — Pending deployment and run
+- `missed-lead-audit.json` — Pending deployment and run
+
+Plan design rationale: [docs/TESTSPRITE_PLAN_NOTES.md](docs/TESTSPRITE_PLAN_NOTES.md)
+
+## Strategy document
+
+See [docs/MASTER_PLAN_SUMMARY.md](docs/MASTER_PLAN_SUMMARY.md) for the condensed moat-driven build plan behind this hackathon edition.
+
 ## Local Setup
 
 Requires Node.js 20.9 or newer.
@@ -88,7 +156,7 @@ npm run test
 npm run build
 ```
 
-Current local result: all commands pass; Vitest reports 7/7 tests.
+Current local result: all commands pass; Vitest reports 14/14 tests.
 
 ## Demo Video
 
