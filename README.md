@@ -89,9 +89,18 @@ TESTSPRITE_API_KEY=sk-... testsprite setup --from-env --yes --agent codex
 
 The live test descriptions are in `testsprite_tests/`.
 
-Never commit API keys. TestSprite has not been run yet against the live URL. The next loop will run the `testsprite_tests/` suite against the production deployment.
+Never commit API keys.
 
-- TestSprite evidence: _To be added after the first real run_
+## TestSprite Evidence
+
+Production URL: https://enquiryos-hackathon.vercel.app
+
+| Plan | Result | Test ID | Notes |
+|---|---|---|---|
+| create-enquiry-classify-draft.json | Passed | [886c70df-f4b5-43d5-a55f-801e5dd22968](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/886c70df-f4b5-43d5-a55f-801e5dd22968) | 13/13 steps |
+| landing-to-workspace.json | Passed | [26f112eb-fb7f-4961-bcf6-8adda9c080bd](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/26f112eb-fb7f-4961-bcf6-8adda9c080bd) | 4/4 steps |
+| validation-errors.json | Blocked | [2bd44a68-fba9-4de3-901d-2ffa3ba8567d](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/2bd44a68-fba9-4de3-901d-2ffa3ba8567d) | 3/3 steps passed; TestSprite returned a blocked verdict while confirming every assertion |
+| dashboard-status-update.json | Passed | [d80da623-fc55-42fe-bfd2-602795915368](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/d80da623-fc55-42fe-bfd2-602795915368) | 5/5 steps |
 
 ## Hackathon positioning
 

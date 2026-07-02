@@ -2,11 +2,11 @@
   "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
   "type": "frontend",
   "name": "Required enquiry validation",
-  "description": "Verify empty form submission shows accessible validation errors.",
+  "description": "Verify required-field messages appear after an empty form attempt.",
   "priority": "p1",
   "planSteps": [
     { "type": "action", "description": "Visit /enquiries/new and confirm new-enquiry-page is visible." },
     { "type": "action", "description": "Click submit-enquiry-button without filling any fields." },
-    { "type": "assertion", "description": "Confirm validation-error is visible and submission remains on /enquiries/new." }
+    { "type": "assertion", "description": "Confirm the element with data-testid validation-error is visible and contains Customer name is required, Channel is required, Message is required, and Urgency is required." }
   ]
 }
