@@ -1,0 +1,10 @@
+{
+  "name": "Dashboard status update",
+  "type": "frontend",
+  "description": "Verify dashboard visibility now; interactive status changes are planned for Phase 2.",
+  "baseUrlRequired": true,
+  "steps": ["Visit /workspace", "Confirm recent enquiries table is visible", "Confirm dashboard metrics are visible", "Defer status-change interaction to Phase 2"],
+  "expectedResults": ["Recent enquiries table is visible", "Dashboard metrics are visible", "Status update is documented as planned"],
+  "selectors": ["workspace-page", "recent-enquiries-table", "metrics-total-enquiries", "metrics-qualified-leads", "metrics-needs-reply", "metrics-high-urgency"],
+  "status": "planned_phase_2"
+}

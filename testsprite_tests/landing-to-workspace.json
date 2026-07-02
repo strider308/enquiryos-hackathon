@@ -1,0 +1,10 @@
+{
+  "name": "Landing to workspace",
+  "type": "frontend",
+  "description": "Verify the primary landing CTA opens the demo workspace and its metrics.",
+  "baseUrlRequired": true,
+  "steps": ["Visit /", "Confirm landing page loads", "Click Launch Demo Workspace", "Confirm /workspace loads", "Confirm metrics cards are visible"],
+  "expectedResults": ["Landing page is visible", "Navigation reaches /workspace", "All four metric cards are visible"],
+  "selectors": ["landing-page", "launch-workspace-button", "workspace-page", "metrics-total-enquiries", "metrics-qualified-leads", "metrics-needs-reply", "metrics-high-urgency"],
+  "status": "ready"
+}

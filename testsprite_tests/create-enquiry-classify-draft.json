@@ -1,0 +1,10 @@
+{
+  "name": "Create enquiry, classify, and draft",
+  "type": "frontend",
+  "description": "Verify a high-urgency WhatsApp pricing and booking enquiry produces deterministic results.",
+  "baseUrlRequired": true,
+  "steps": ["Visit /enquiries/new", "Fill customer name", "Select WhatsApp", "Enter a pricing and booking message", "Select High urgency", "Submit", "Confirm classification appears", "Confirm reply draft appears"],
+  "expectedResults": ["Form accepts valid input", "Classification result is visible", "Reply draft result is visible"],
+  "selectors": ["new-enquiry-page", "customer-name-input", "channel-select", "message-textarea", "urgency-select", "submit-enquiry-button", "classification-result", "reply-draft-result"],
+  "status": "ready"
+}
