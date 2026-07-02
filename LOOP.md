@@ -1,5 +1,7 @@
 # EnquiryOS Hackathon Loop Log
 
+Chronological record of the Codex build, Vercel deployment, and live TestSprite verification loops.
+
 ## Loop 001
 - Agent changed: Project foundation created with the three Phase 1 routes, deterministic enquiry classification and reply drafting, unit tests, and TestSprite case descriptions.
 - TestSprite ran: Not yet — first real run requires public deployed URL.

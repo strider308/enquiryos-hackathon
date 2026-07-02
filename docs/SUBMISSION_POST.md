@@ -1,0 +1,26 @@
+# Submission Post Draft
+
+Project: EnquiryOS Hackathon Edition  
+Live URL: https://enquiryos-hackathon.vercel.app  
+GitHub: `<public repo URL>`  
+Demo: `demo.mp4 / <video link>`
+
+## What it does:
+
+EnquiryOS turns messy business enquiries into structured leads, urgency labels, and ready-to-send replies. The demo captures a customer message, classifies intent and lead quality, drafts a response, persists the enquiry locally, and lets the owner update its status while dashboard metrics react.
+
+## Build loop:
+
+Codex built the scoped Next.js application and validated it locally. The app was deployed to Vercel, then TestSprite exercised the production landing, enquiry, validation, and dashboard flows. Every iteration is recorded in `LOOP.md`.
+
+## TestSprite evidence:
+
+- Core enquiry flow: passed, 13/13
+- Landing-to-workspace flow: passed, 4/4
+- Dashboard status flow: passed, 5/5
+- Minimal validation flow: passed, 4/4
+- Original detailed validation flow: blocked verdict despite 3/3 assertions passing
+
+The blocked verdict is documented transparently. A smaller positive-evidence validation plan isolated the TestSprite verdict mismatch and passed without changing correct application behavior.
+
+Demo video: `demo.mp4 will be added after the final recording.`
