@@ -54,11 +54,21 @@ Phase 2 validation status:
 - `npm run test`: PASS — 7/7 tests
 - `npm run build`: PASS
 
-## Deploy to Vercel
+## Live Demo
 
-Import this repository in Vercel, keep the detected Next.js settings, and deploy with Node.js 20.9 or newer. Phase 2 needs no environment variables. Add the resulting public URL below before running TestSprite.
+Production URL: https://enquiryos-hackathon.vercel.app
 
-- Live URL: _To be added after Vercel deployment_
+Deployment provider: Vercel
+
+First production deployment: 2026-07-02
+
+Status: Live
+
+## Deployed Routes
+
+- `/`
+- `/workspace`
+- `/enquiries/new`
 
 ## TestSprite
 
@@ -77,9 +87,9 @@ Non-interactive Codex setup:
 TESTSPRITE_API_KEY=sk-... testsprite setup --from-env --yes --agent codex
 ```
 
-The live test descriptions are in `testsprite_tests/`. Run those cases against the Vercel URL after deployment.
+The live test descriptions are in `testsprite_tests/`.
 
-Never commit API keys. TestSprite has not run yet; its first real run requires a public deployed URL.
+Never commit API keys. TestSprite has not been run yet against the live URL. The next loop will run the `testsprite_tests/` suite against the production deployment.
 
 - TestSprite evidence: _To be added after the first real run_
 
