@@ -1,0 +1,12 @@
+{
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
+  "type": "frontend",
+  "name": "Minimal required-field validation",
+  "description": "Verify the enquiry form displays visible required-field feedback.",
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Visit /enquiries/new and confirm the element with data-testid new-enquiry-page is visible." },
+    { "type": "action", "description": "Click the element with data-testid submit-enquiry-button without entering any values." },
+    { "type": "assertion", "description": "Confirm new-enquiry-page, validation-error, and submit-enquiry-button are visible." }
+  ]
+}

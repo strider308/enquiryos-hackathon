@@ -37,3 +37,10 @@
 - Failure found: `validation-errors.json` returned `blocked` for test `f8bb559d-a102-4adb-9b8a-a914240fd204`, despite passing 3/3 steps and confirming every requested validation message. Two clarified reruns reproduced the external verdict mismatch; final test ID: `2bd44a68-fba9-4de3-901d-2ffa3ba8567d`.
 - Fix applied: Inspected the local failure artifact and narrowed the plan to the validation-error element and exact messages. No app change or redeploy was required because TestSprite confirmed the production behavior was correct.
 - Result: `landing-to-workspace.json` passed 4/4 (`26f112eb-fb7f-4961-bcf6-8adda9c080bd`); `dashboard-status-update.json` passed 5/5 (`d80da623-fc55-42fe-bfd2-602795915368`); `validation-errors.json` remains `blocked` with 3/3 steps passed (`2bd44a68-fba9-4de3-901d-2ffa3ba8567d`). The full suite is not yet green due to the TestSprite verdict mismatch.
+
+## Loop 006
+- Agent changed: Added and ran a minimal validation-error TestSprite plan to isolate the blocked verdict from the original validation test.
+- TestSprite ran: `validation-errors-minimal.json` against https://enquiryos-hackathon.vercel.app.
+- Failure found: The original validation plan remained externally blocked despite 3/3 passed assertions; the minimal validation plan passed.
+- Fix applied: No app fix was required; added a simpler validation test case with unambiguous positive visible assertions.
+- Result: Passed 4/4 steps. Test ID: `5c65b786-8e0e-4eb5-949e-64fc6e938ce4`. Run ID: `ba23578b-18c9-4b56-80c0-fccadefd9595`. Report: https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/5c65b786-8e0e-4eb5-949e-64fc6e938ce4

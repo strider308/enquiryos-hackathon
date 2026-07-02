@@ -100,6 +100,7 @@ Production URL: https://enquiryos-hackathon.vercel.app
 | create-enquiry-classify-draft.json | Passed | [886c70df-f4b5-43d5-a55f-801e5dd22968](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/886c70df-f4b5-43d5-a55f-801e5dd22968) | 13/13 steps |
 | landing-to-workspace.json | Passed | [26f112eb-fb7f-4961-bcf6-8adda9c080bd](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/26f112eb-fb7f-4961-bcf6-8adda9c080bd) | 4/4 steps |
 | validation-errors.json | Blocked | [2bd44a68-fba9-4de3-901d-2ffa3ba8567d](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/2bd44a68-fba9-4de3-901d-2ffa3ba8567d) | 3/3 steps passed; TestSprite returned a blocked verdict while confirming every assertion |
+| validation-errors-minimal.json | Passed | [5c65b786-8e0e-4eb5-949e-64fc6e938ce4](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/5c65b786-8e0e-4eb5-949e-64fc6e938ce4) | 4/4 steps; added to isolate the original TestSprite verdict mismatch |
 | dashboard-status-update.json | Passed | [d80da623-fc55-42fe-bfd2-602795915368](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/d80da623-fc55-42fe-bfd2-602795915368) | 5/5 steps |
 
 ## Hackathon positioning
