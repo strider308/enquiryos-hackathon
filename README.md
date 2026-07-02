@@ -4,7 +4,15 @@ EnquiryOS turns messy customer enquiries from Instagram, WhatsApp, email, websit
 
 ## What the demo does
 
-The public demo provides a landing page, a deterministic owner workspace, and an enquiry form that classifies messages and drafts safe replies without external AI APIs.
+The Phase 2 demo provides:
+
+- A landing page and owner workspace with seeded demo enquiries
+- Deterministic enquiry classification and safe reply drafting
+- Browser-local persistence for newly submitted enquiries
+- Interactive statuses and metrics that update immediately
+- A reset button that restores the public demo seed
+
+No external AI API, backend, login, or database is required.
 
 ## Required repo structure
 
@@ -29,7 +37,7 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-## Test commands
+## Local validation
 
 ```bash
 npm run typecheck
@@ -37,6 +45,20 @@ npm run lint
 npm run test
 npm run build
 ```
+
+Phase 2 validation status:
+
+- `npm install`: PASS — 0 vulnerabilities
+- `npm run typecheck`: PASS
+- `npm run lint`: PASS
+- `npm run test`: PASS — 7/7 tests
+- `npm run build`: PASS
+
+## Deploy to Vercel
+
+Import this repository in Vercel, keep the detected Next.js settings, and deploy with Node.js 20.9 or newer. Phase 2 needs no environment variables. Add the resulting public URL below before running TestSprite.
+
+- Live URL: _To be added after Vercel deployment_
 
 ## TestSprite
 
@@ -55,9 +77,10 @@ Non-interactive Codex setup:
 TESTSPRITE_API_KEY=sk-... testsprite setup --from-env --yes --agent codex
 ```
 
+The live test descriptions are in `testsprite_tests/`. Run those cases against the Vercel URL after deployment.
+
 Never commit API keys. TestSprite has not run yet; its first real run requires a public deployed URL.
 
-- Live URL: _To be added after Vercel deployment_
 - TestSprite evidence: _To be added after the first real run_
 
 ## Hackathon positioning
@@ -66,4 +89,4 @@ This scoped build demonstrates the agentic loop: Codex builds, TestSprite tests 
 
 ## Public safety
 
-This repository uses demo data and deterministic rules only. It contains no credentials, customer data, production authentication, billing, private planning documents, or live channel integrations.
+This repository uses seeded demo data, localStorage, and deterministic rules only. Do not enter real customer data. It contains no credentials, production authentication, billing, private planning documents, or live channel integrations.

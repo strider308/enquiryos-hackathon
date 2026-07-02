@@ -1,4 +1,4 @@
-import type { BusinessProfile } from "./types";
+import type { BusinessProfile, DemoEnquiry, EnquiryStatus } from "./types";
 
 export const demoBusiness: BusinessProfile = {
   name: "Juniper Studio",
@@ -6,9 +6,11 @@ export const demoBusiness: BusinessProfile = {
   tone: "friendly",
 };
 
-export const demoEnquiries = [
-  { name: "Aisha Khan", channel: "WhatsApp", intent: "Booking", quality: "Hot", urgency: "High", status: "Needs reply" },
-  { name: "Daniel Lee", channel: "Website", intent: "Pricing", quality: "Warm", urgency: "Medium", status: "Needs reply" },
-  { name: "Maya Patel", channel: "Instagram", intent: "Availability", quality: "Unknown", urgency: "Low", status: "Replied" },
-  { name: "Noah Smith", channel: "Email", intent: "Product question", quality: "Warm", urgency: "Medium", status: "Replied" },
+export const enquiryStatuses: EnquiryStatus[] = ["New", "Drafted", "Qualified", "Needs Human", "Closed", "Spam"];
+
+export const demoEnquiries: DemoEnquiry[] = [
+  { id: "demo-aisha", name: "Aisha Khan", channel: "WhatsApp", intent: "booking", quality: "hot", urgency: "High", status: "New" },
+  { id: "demo-daniel", name: "Daniel Lee", channel: "Website", intent: "pricing", quality: "warm", urgency: "Medium", status: "Qualified" },
+  { id: "demo-maya", name: "Maya Patel", channel: "Instagram", intent: "availability", quality: "unknown", urgency: "Low", status: "Needs Human" },
+  { id: "demo-noah", name: "Noah Smith", channel: "Email", intent: "product_question", quality: "warm", urgency: "Medium", status: "Closed" },
 ];

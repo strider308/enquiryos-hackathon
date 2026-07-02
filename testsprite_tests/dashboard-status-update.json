@@ -1,10 +1,10 @@
 {
   "name": "Dashboard status update",
   "type": "frontend",
-  "description": "Verify dashboard visibility now; interactive status changes are planned for Phase 2.",
+  "description": "Verify an enquiry status change persists in the table and updates dashboard metrics.",
   "baseUrlRequired": true,
-  "steps": ["Visit /workspace", "Confirm recent enquiries table is visible", "Confirm dashboard metrics are visible", "Defer status-change interaction to Phase 2"],
-  "expectedResults": ["Recent enquiries table is visible", "Dashboard metrics are visible", "Status update is documented as planned"],
-  "selectors": ["workspace-page", "recent-enquiries-table", "metrics-total-enquiries", "metrics-qualified-leads", "metrics-needs-reply", "metrics-high-urgency"],
-  "status": "planned_phase_2"
+  "steps": ["Visit /workspace", "Confirm recent enquiries table is visible", "Record the Qualified leads metric", "Use the first status control to select Qualified", "Confirm the row shows Qualified", "Confirm the Qualified leads metric increases"],
+  "expectedResults": ["Recent enquiries table and dashboard metrics are visible", "Selected status updates immediately", "Qualified leads metric reflects the status change"],
+  "selectors": ["workspace-page", "recent-enquiries-table", "status-select", "status-qualified-option", "metrics-qualified-leads"],
+  "status": "ready"
 }

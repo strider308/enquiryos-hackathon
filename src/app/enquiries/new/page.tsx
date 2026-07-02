@@ -1,9 +1,11 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import Link from "next/link";
 import { classifyEnquiry } from "@/lib/enquiry/classifier";
 import { demoBusiness } from "@/lib/enquiry/demoData";
 import { generateReplyDraft } from "@/lib/enquiry/replyDraft";
+import { addEnquiry } from "@/lib/enquiry/store";
 import type { Channel, Classification, EnquiryInput, Urgency } from "@/lib/enquiry/types";
 
 const initial: EnquiryInput = { customerName: "", channel: "" as Channel, message: "", urgency: "" as Urgency, budgetTimeline: "" };
@@ -11,7 +13,7 @@ const initial: EnquiryInput = { customerName: "", channel: "" as Channel, messag
 export default function NewEnquiryPage() {
   const [input, setInput] = useState(initial);
   const [errors, setErrors] = useState<string[]>([]);
-  const [result, setResult] = useState<{ classification: Classification; reply: string }>();
+  const [result, setResult] = useState<{ classification: Classification; reply: string; saved: boolean }>();
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -24,7 +26,16 @@ export default function NewEnquiryPage() {
     setErrors(validation);
     if (validation.length) { setResult(undefined); return; }
     const classification = classifyEnquiry(input);
-    setResult({ classification, reply: generateReplyDraft(input, classification, demoBusiness) });
+    const saved = addEnquiry({
+      id: crypto.randomUUID(),
+      name: input.customerName.trim(),
+      channel: input.channel,
+      intent: classification.intent,
+      quality: classification.leadQuality,
+      urgency: classification.urgency,
+      status: classification.intent === "spam" ? "Spam" : "Drafted",
+    });
+    setResult({ classification, reply: generateReplyDraft(input, classification, demoBusiness), saved });
   }
 
   const field = "mt-2 w-full rounded-lg border border-stone-300 bg-white px-4 py-3 focus:border-teal-700";
@@ -44,10 +55,16 @@ export default function NewEnquiryPage() {
         <button data-testid="submit-enquiry-button" className="w-full rounded-lg bg-teal-800 px-5 py-3 font-bold text-white hover:bg-teal-700" type="submit">Classify and draft reply</button>
       </form>
 
-      {result && <section className="mt-8 grid gap-5 md:grid-cols-2" aria-live="polite">
+      {result && <div className="mt-8" aria-live="polite">
+        <div data-testid="enquiry-success-message" role="status" className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-emerald-100 p-5 text-emerald-950">
+          <p className="font-bold">{result.saved ? "Enquiry saved to the demo workspace." : "Enquiry classified, but browser storage is unavailable."}</p>
+          <Link data-testid="back-to-workspace-link" href="/workspace" className="rounded-lg bg-emerald-900 px-4 py-2 font-bold text-white">Back to workspace</Link>
+        </div>
+        <section className="mt-5 grid gap-5 md:grid-cols-2">
         <article data-testid="classification-result" className="rounded-2xl bg-amber-100 p-6"><h2 className="text-xl font-bold">Classification</h2><dl className="mt-4 space-y-3"><div><dt className="text-sm text-stone-600">Intent</dt><dd className="font-bold capitalize">{result.classification.intent.replace("_", " ")}</dd></div><div><dt className="text-sm text-stone-600">Lead quality</dt><dd className="font-bold capitalize">{result.classification.leadQuality}</dd></div><div><dt className="text-sm text-stone-600">Urgency</dt><dd className="font-bold">{result.classification.urgency}</dd></div><div><dt className="text-sm text-stone-600">Next action</dt><dd>{result.classification.suggestedNextAction}</dd></div></dl></article>
         <article data-testid="reply-draft-result" className="rounded-2xl bg-teal-950 p-6 text-white"><h2 className="text-xl font-bold">Reply draft</h2><p className="mt-4 leading-7 text-teal-50">{result.reply}</p></article>
-      </section>}
+        </section>
+      </div>}
     </main>
   );
 }

@@ -1,7 +1,7 @@
 {
   "name": "Required enquiry validation",
   "type": "frontend",
-  "description": "Verify empty form submission shows accessible validation errors.",
+  "description": "Verify empty form submission stays on the intake page and shows accessible validation errors.",
   "baseUrlRequired": true,
   "steps": ["Visit /enquiries/new", "Submit empty form", "Confirm validation errors appear"],
   "expectedResults": ["Submission is blocked", "Required-field errors are visible"],
