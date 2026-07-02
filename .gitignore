@@ -10,3 +10,5 @@ testsprite-results/
 *.log
 .DS_Store
 *.tsbuildinfo
+
+.vercel
