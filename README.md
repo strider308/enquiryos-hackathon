@@ -6,6 +6,10 @@ EnquiryOS turns messy business enquiries into structured leads, urgency labels, 
 
 https://enquiryos-hackathon.vercel.app
 
+## Repository
+
+Public GitHub repository: https://github.com/strider308/enquiryos-hackathon
+
 ## Deployed Routes
 
 - `/`

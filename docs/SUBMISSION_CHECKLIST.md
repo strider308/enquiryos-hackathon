@@ -1,6 +1,7 @@
 # EnquiryOS Hackathon Submission Checklist
 
-- [ ] Public GitHub repo URL added to README
+- [x] Public GitHub repo URL added to README
+- [x] Public repository pushed
 - [x] Live Vercel URL added
 - [x] Core TestSprite flow passed
 - [x] Landing TestSprite flow passed

@@ -2,8 +2,11 @@
 
 Project: EnquiryOS Hackathon Edition  
 Live URL: https://enquiryos-hackathon.vercel.app  
-GitHub: `<public repo URL>`  
+GitHub: https://github.com/strider308/enquiryos-hackathon
+
 Demo: `demo.mp4 / <video link>`
+
+TestSprite project: `enquiryos-hackathon`
 
 ## What it does:
 
@@ -21,6 +24,11 @@ Codex built the scoped Next.js application and validated it locally. The app was
 - Landing-to-workspace flow: passed, 4/4
 - Dashboard status flow: passed, 5/5
 - Minimal validation flow: passed, 4/4
+- Loop Evidence Center: passed, 13/13
+- Approval-learning flow: passed, 7/7
+- Risk owner-review flow: passed, 3/3
+- Minimal moat evidence: passed, 6/6
+- Minimal missed-lead audit: passed, 4/4
 - Original detailed validation flow: blocked verdict despite 3/3 assertions passing
 
 The blocked verdict is documented transparently. A smaller positive-evidence validation plan isolated the TestSprite verdict mismatch and passed without changing correct application behavior.
