@@ -1,0 +1,11 @@
+{
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
+  "type": "frontend",
+  "name": "Minimal missed-lead audit",
+  "description": "Confirm visible audit evidence and a recommended fix on the workspace.",
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Visit /workspace." },
+    { "type": "assertion", "description": "Confirm missed-lead-audit-section, audit-score, audit-finding-card, and audit-recommendation are visible." }
+  ]
+}

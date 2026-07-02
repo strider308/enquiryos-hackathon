@@ -60,3 +60,16 @@ Chronological record of the Codex build, Vercel deployment, and live TestSprite 
 - Failure found: None yet.
 - Fix applied: None yet.
 - Result: Local validation passed and new TestSprite plans are ready.
+
+## Loop 009
+- Agent changed: Deployed and verified the moat-driven workflow layer: enquiry detail, owner edit/approval, learning log, business memory, risk review, moat evidence dashboard, and missed-lead audit.
+- TestSprite ran:
+  - `enquiry-detail-approval-learning.json`
+  - `risk-flags-owner-review.json`
+  - `moat-evidence-dashboard.json`
+  - `missed-lead-audit.json`
+  - `moat-evidence-dashboard-minimal.json`
+  - `missed-lead-audit-minimal.json`
+- Failure found: The detailed moat-dashboard test (`ee26a0ad-d8fc-4c9d-be93-68ab5895b67d`) and audit test (`477bdc5c-d7e7-4929-a537-39f51228765f`) returned blocked verdicts even though both reports said PASS and confirmed the requested visible evidence.
+- Fix applied: No app fix was required. Added minimal positive-evidence plans to isolate both TestSprite verdict mismatches.
+- Result: Approval-learning passed 7/7 (`af0663d1-c8ff-48fc-a040-82529e1cc61d`); risk review passed 3/3 (`85706bf0-1a31-4f2a-8eb0-ca7ad44a28e9`); minimal moat evidence passed 6/6 (`029f3a3f-d0c8-4c5d-a54c-787b47a42bed`); minimal missed-lead audit passed 4/4 (`5ba0649b-84bc-4a77-a894-1fd5fd0b5ee3`).

@@ -1,0 +1,11 @@
+{
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
+  "type": "frontend",
+  "name": "Minimal moat evidence dashboard",
+  "description": "Confirm the four visible moat cards on the workspace.",
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Visit /workspace." },
+    { "type": "assertion", "description": "Confirm the visible elements with data-testid workflow-moat-card, data-moat-card, trust-moat-card, and distribution-moat-card." }
+  ]
+}

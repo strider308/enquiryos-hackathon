@@ -119,16 +119,22 @@ Production URL: https://enquiryos-hackathon.vercel.app
 | dashboard-status-update.json | Passed | 5/5 | `d80da623-fc55-42fe-bfd2-602795915368` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/d80da623-fc55-42fe-bfd2-602795915368) |
 | validation-errors-minimal.json | Passed | 4/4 | `5c65b786-8e0e-4eb5-949e-64fc6e938ce4` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/5c65b786-8e0e-4eb5-949e-64fc6e938ce4) |
 | loop-evidence-page.json | Passed | 13/13 | `a2a8ccd6-f977-4185-92f0-a34cfcbf87bc` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/a2a8ccd6-f977-4185-92f0-a34cfcbf87bc) |
+| enquiry-detail-approval-learning.json | Passed | 7/7 | `af0663d1-c8ff-48fc-a040-82529e1cc61d` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/af0663d1-c8ff-48fc-a040-82529e1cc61d) |
+| risk-flags-owner-review.json | Passed | 3/3 | `85706bf0-1a31-4f2a-8eb0-ca7ad44a28e9` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/85706bf0-1a31-4f2a-8eb0-ca7ad44a28e9) |
+| moat-evidence-dashboard-minimal.json | Passed | 6/6 | `029f3a3f-d0c8-4c5d-a54c-787b47a42bed` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/029f3a3f-d0c8-4c5d-a54c-787b47a42bed) |
+| missed-lead-audit-minimal.json | Passed | 4/4 | `5ba0649b-84bc-4a77-a894-1fd5fd0b5ee3` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/5ba0649b-84bc-4a77-a894-1fd5fd0b5ee3) |
+| moat-evidence-dashboard.json | Blocked verdict mismatch | 7/8; report says PASS | `ee26a0ad-d8fc-4c9d-be93-68ab5895b67d` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/ee26a0ad-d8fc-4c9d-be93-68ab5895b67d) |
+| missed-lead-audit.json | Blocked verdict mismatch | 3/4; report says PASS | `477bdc5c-d7e7-4929-a537-39f51228765f` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/477bdc5c-d7e7-4929-a537-39f51228765f) |
 | validation-errors.json | Blocked | 3/3 assertions passed | `2bd44a68-fba9-4de3-901d-2ffa3ba8567d` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/2bd44a68-fba9-4de3-901d-2ffa3ba8567d) |
 
 The original validation plan remains marked blocked because that is the actual TestSprite verdict. Its assertions and observed app behavior passed; the minimal plan provides separate passing evidence for the same visible validation behavior.
 
-### Pending moat-driven TestSprite plans
+### Moat-driven TestSprite verification
 
-- `enquiry-detail-approval-learning.json` — Pending deployment and run
-- `risk-flags-owner-review.json` — Pending deployment and run
-- `moat-evidence-dashboard.json` — Pending deployment and run
-- `missed-lead-audit.json` — Pending deployment and run
+- Approval-learning and risk owner-review plans passed directly.
+- Detailed moat-dashboard and missed-lead-audit plans returned blocked verdicts while their reports explicitly confirmed the requested evidence.
+- Minimal positive-evidence alternates passed for both mismatches.
+- No app behavior was changed to manufacture a passing result.
 
 Plan design rationale: [docs/TESTSPRITE_PLAN_NOTES.md](docs/TESTSPRITE_PLAN_NOTES.md)
 

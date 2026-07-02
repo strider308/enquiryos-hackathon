@@ -36,6 +36,48 @@ const evidence = [
     id: "2bd44a68-fba9-4de3-901d-2ffa3ba8567d",
     report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/2bd44a68-fba9-4de3-901d-2ffa3ba8567d",
   },
+  {
+    plan: "enquiry-detail-approval-learning.json",
+    status: "Passed",
+    steps: "7/7",
+    id: "af0663d1-c8ff-48fc-a040-82529e1cc61d",
+    report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/af0663d1-c8ff-48fc-a040-82529e1cc61d",
+  },
+  {
+    plan: "risk-flags-owner-review.json",
+    status: "Passed",
+    steps: "3/3",
+    id: "85706bf0-1a31-4f2a-8eb0-ca7ad44a28e9",
+    report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/85706bf0-1a31-4f2a-8eb0-ca7ad44a28e9",
+  },
+  {
+    plan: "moat-evidence-dashboard-minimal.json",
+    status: "Passed",
+    steps: "6/6",
+    id: "029f3a3f-d0c8-4c5d-a54c-787b47a42bed",
+    report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/029f3a3f-d0c8-4c5d-a54c-787b47a42bed",
+  },
+  {
+    plan: "missed-lead-audit-minimal.json",
+    status: "Passed",
+    steps: "4/4",
+    id: "5ba0649b-84bc-4a77-a894-1fd5fd0b5ee3",
+    report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/5ba0649b-84bc-4a77-a894-1fd5fd0b5ee3",
+  },
+  {
+    plan: "moat-evidence-dashboard.json",
+    status: "Blocked verdict mismatch",
+    steps: "7/8; report says PASS",
+    id: "ee26a0ad-d8fc-4c9d-be93-68ab5895b67d",
+    report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/ee26a0ad-d8fc-4c9d-be93-68ab5895b67d",
+  },
+  {
+    plan: "missed-lead-audit.json",
+    status: "Blocked verdict mismatch",
+    steps: "3/4; report says PASS",
+    id: "477bdc5c-d7e7-4929-a537-39f51228765f",
+    report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/477bdc5c-d7e7-4929-a537-39f51228765f",
+  },
 ];
 
 const proofs = [
@@ -56,13 +98,8 @@ const loops = [
   ["Loop 005", "Remaining suite and blocked validation verdict diagnosis"],
   ["Loop 006", "Minimal validation plan passed and isolated the mismatch"],
   ["Loop 007", "Loop Evidence Center deployed and passed 13/13 TestSprite steps"],
-];
-
-const pendingPlans = [
-  "Enquiry detail approval learning",
-  "Risk flags owner review",
-  "Moat evidence dashboard",
-  "Missed-lead audit",
+  ["Loop 008", "Moat-driven workflow added and locally validated"],
+  ["Loop 009", "Moat workflow deployed; four positive-evidence plans passed"],
 ];
 
 export default function LoopEvidencePage() {
@@ -114,12 +151,6 @@ export default function LoopEvidencePage() {
         <ol className="mt-5 grid gap-3 md:grid-cols-2">
           {loops.map(([loop, summary]) => <li key={loop} className="rounded-xl border border-stone-200 bg-white p-5"><span className="font-bold text-teal-800">{loop}</span><p className="mt-1 text-stone-600">{summary}</p></li>)}
         </ol>
-      </section>
-
-      <section className="mt-12 rounded-2xl border border-dashed border-stone-300 p-7">
-        <h2 className="text-2xl font-bold">Next verification loop</h2>
-        <p className="mt-2 text-stone-600">Moat-driven plans are ready locally and remain pending until deployment and real TestSprite runs.</p>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2">{pendingPlans.map((plan) => <li key={plan} className="rounded-xl bg-white p-4"><span className="mr-2 rounded-full bg-amber-100 px-2 py-1 text-xs font-bold text-amber-900">Pending</span>{plan}</li>)}</ul>
       </section>
 
       <section className="mt-12 rounded-2xl bg-white p-7">

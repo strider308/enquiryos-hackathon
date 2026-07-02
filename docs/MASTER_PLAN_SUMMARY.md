@@ -77,7 +77,7 @@ Future moats—ecosystem, network, scale, and physical infrastructure—are inte
 - [x] README complete
 - [x] LOOP.md complete
 - [x] Existing TestSprite evidence recorded
-- [ ] New moat-driven TestSprite plans deployed and run
+- [x] New moat-driven TestSprite plans deployed and run; verdict mismatches documented
 - [x] Final local validation passes
 - [x] No secrets committed
 - [x] Demo video is explicitly pending
