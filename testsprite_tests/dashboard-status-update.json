@@ -1,10 +1,12 @@
 {
-  "name": "Dashboard status update",
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
   "type": "frontend",
-  "description": "Verify an enquiry status change persists in the table and updates dashboard metrics.",
-  "baseUrlRequired": true,
-  "steps": ["Visit /workspace", "Confirm recent enquiries table is visible", "Record the Qualified leads metric", "Use the first status control to select Qualified", "Confirm the row shows Qualified", "Confirm the Qualified leads metric increases"],
-  "expectedResults": ["Recent enquiries table and dashboard metrics are visible", "Selected status updates immediately", "Qualified leads metric reflects the status change"],
-  "selectors": ["workspace-page", "recent-enquiries-table", "status-select", "status-qualified-option", "metrics-qualified-leads"],
-  "status": "ready"
+  "name": "Dashboard status update",
+  "description": "Verify an enquiry status change updates the table and dashboard metrics.",
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Visit /workspace and confirm workspace-page and recent-enquiries-table are visible." },
+    { "type": "action", "description": "Record metrics-qualified-leads, then use the first status-select to select the status-qualified-option." },
+    { "type": "assertion", "description": "Confirm the first row shows Qualified and metrics-qualified-leads increased by one." }
+  ]
 }

@@ -1,10 +1,12 @@
 {
-  "name": "Required enquiry validation",
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
   "type": "frontend",
-  "description": "Verify empty form submission stays on the intake page and shows accessible validation errors.",
-  "baseUrlRequired": true,
-  "steps": ["Visit /enquiries/new", "Submit empty form", "Confirm validation errors appear"],
-  "expectedResults": ["Submission is blocked", "Required-field errors are visible"],
-  "selectors": ["new-enquiry-page", "submit-enquiry-button", "validation-error"],
-  "status": "ready"
+  "name": "Required enquiry validation",
+  "description": "Verify empty form submission shows accessible validation errors.",
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Visit /enquiries/new and confirm new-enquiry-page is visible." },
+    { "type": "action", "description": "Click submit-enquiry-button without filling any fields." },
+    { "type": "assertion", "description": "Confirm validation-error is visible and submission remains on /enquiries/new." }
+  ]
 }

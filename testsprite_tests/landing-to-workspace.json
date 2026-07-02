@@ -1,10 +1,12 @@
 {
-  "name": "Landing to workspace",
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
   "type": "frontend",
+  "name": "Landing to workspace",
   "description": "Verify the primary landing CTA opens the demo workspace and its metrics.",
-  "baseUrlRequired": true,
-  "steps": ["Visit /", "Confirm landing page loads", "Click Launch Demo Workspace", "Confirm /workspace loads", "Confirm metrics cards are visible"],
-  "expectedResults": ["Landing page is visible", "Navigation reaches /workspace", "All four metric cards and recent enquiries table are visible"],
-  "selectors": ["landing-page", "launch-workspace-button", "workspace-page", "recent-enquiries-table", "metrics-total-enquiries", "metrics-qualified-leads", "metrics-needs-reply", "metrics-high-urgency"],
-  "status": "ready"
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Visit / and confirm landing-page is visible." },
+    { "type": "action", "description": "Click launch-workspace-button." },
+    { "type": "assertion", "description": "Confirm workspace-page, recent-enquiries-table, metrics-total-enquiries, metrics-qualified-leads, metrics-needs-reply, and metrics-high-urgency are visible." }
+  ]
 }

@@ -1,10 +1,15 @@
 {
-  "name": "Create enquiry, classify, and draft",
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
   "type": "frontend",
-  "description": "Verify a high-urgency WhatsApp pricing and booking enquiry produces deterministic results.",
-  "baseUrlRequired": true,
-  "steps": ["Visit /enquiries/new", "Fill customer name", "Select WhatsApp", "Enter a pricing and booking message", "Select High urgency", "Submit", "Confirm classification appears", "Confirm reply draft appears", "Confirm the success message", "Click Back to workspace", "Confirm the submitted customer appears in the recent enquiries table"],
-  "expectedResults": ["Form accepts valid input", "Classification and reply draft are visible", "Success message and workspace link are visible", "Saved enquiry appears on /workspace"],
-  "selectors": ["new-enquiry-page", "customer-name-input", "channel-select", "message-textarea", "urgency-select", "submit-enquiry-button", "classification-result", "reply-draft-result", "enquiry-success-message", "back-to-workspace-link", "workspace-page", "recent-enquiries-table"],
-  "status": "ready"
+  "name": "Create enquiry, classify, and draft",
+  "description": "Verify a high-urgency WhatsApp pricing enquiry is saved, classified, and given a reply draft.",
+  "priority": "p0",
+  "planSteps": [
+    { "type": "action", "description": "Visit /enquiries/new and confirm the element with data-testid new-enquiry-page is visible." },
+    { "type": "action", "description": "Fill customer-name-input with TestSprite Customer, select WhatsApp in channel-select, enter 'I need pricing and want to book this week' in message-textarea, and select High in urgency-select." },
+    { "type": "action", "description": "Click submit-enquiry-button." },
+    { "type": "assertion", "description": "Confirm classification-result, reply-draft-result, and enquiry-success-message are visible." },
+    { "type": "action", "description": "Click back-to-workspace-link." },
+    { "type": "assertion", "description": "Confirm workspace-page and recent-enquiries-table are visible and the table contains TestSprite Customer." }
+  ]
 }
