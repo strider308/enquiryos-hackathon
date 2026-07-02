@@ -63,6 +63,7 @@ Production URL: https://enquiryos-hackathon.vercel.app
 | landing-to-workspace.json | Passed | 4/4 | `26f112eb-fb7f-4961-bcf6-8adda9c080bd` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/26f112eb-fb7f-4961-bcf6-8adda9c080bd) |
 | dashboard-status-update.json | Passed | 5/5 | `d80da623-fc55-42fe-bfd2-602795915368` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/d80da623-fc55-42fe-bfd2-602795915368) |
 | validation-errors-minimal.json | Passed | 4/4 | `5c65b786-8e0e-4eb5-949e-64fc6e938ce4` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/5c65b786-8e0e-4eb5-949e-64fc6e938ce4) |
+| loop-evidence-page.json | Passed | 13/13 | `a2a8ccd6-f977-4185-92f0-a34cfcbf87bc` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/a2a8ccd6-f977-4185-92f0-a34cfcbf87bc) |
 | validation-errors.json | Blocked | 3/3 assertions passed | `2bd44a68-fba9-4de3-901d-2ffa3ba8567d` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/2bd44a68-fba9-4de3-901d-2ffa3ba8567d) |
 
 The original validation plan remains marked blocked because that is the actual TestSprite verdict. Its assertions and observed app behavior passed; the minimal plan provides separate passing evidence for the same visible validation behavior.
