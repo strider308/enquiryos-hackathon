@@ -1,0 +1,13 @@
+{
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
+  "type": "frontend",
+  "name": "Loop Evidence Center",
+  "description": "Verify the public evidence page presents the live Codex and TestSprite loop.",
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Visit /loop and confirm loop-evidence-page is visible." },
+    { "type": "assertion", "description": "Confirm loop-live-url, loop-evidence-table, and loop-core-flow-status are visible." },
+    { "type": "assertion", "description": "Confirm loop-validation-minimal-status and loop-blocked-verdict-note are visible." },
+    { "type": "assertion", "description": "Confirm loop-report-link elements and loop-log-summary are visible." }
+  ]
+}

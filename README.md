@@ -6,6 +6,19 @@ EnquiryOS turns messy business enquiries into structured leads, urgency labels, 
 
 https://enquiryos-hackathon.vercel.app
 
+## Deployed Routes
+
+- `/`
+- `/workspace`
+- `/enquiries/new`
+- `/loop`
+
+## Loop Evidence Center
+
+Judges can inspect the live Codex/TestSprite verification story at:
+
+https://enquiryos-hackathon.vercel.app/loop
+
 ## What It Does
 
 - Captures enquiries from common business channels
