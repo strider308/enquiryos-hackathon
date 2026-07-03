@@ -75,8 +75,8 @@ Chronological record of the Codex build, Vercel deployment, and live TestSprite 
 - Result: Approval-learning passed 7/7 (`af0663d1-c8ff-48fc-a040-82529e1cc61d`); risk review passed 3/3 (`85706bf0-1a31-4f2a-8eb0-ca7ad44a28e9`); minimal moat evidence passed 6/6 (`029f3a3f-d0c8-4c5d-a54c-787b47a42bed`); minimal missed-lead audit passed 4/4 (`5ba0649b-84bc-4a77-a894-1fd5fd0b5ee3`).
 
 ## Loop 010
-- Agent changed: Added vertical demo packs, owner approval cockpit, reply quality score, and follow-up timeline to make EnquiryOS feel like a complete vertical enquiry operating system.
-- TestSprite ran: Not yet — next step is deployment and TestSprite verification of the new vertical/cockpit plans.
+- Agent changed: Refactored vertical demo packs into a generic Business Template Builder so EnquiryOS can be customized for many small-business workflows, not just specific example industries. Preserved the Owner Approval Cockpit, reply quality score, and follow-up timeline as generic workflow layers.
+- TestSprite ran: Not yet — next step is deployment and TestSprite verification of the generic business-template plans.
 - Failure found: None yet.
 - Fix applied: None yet.
-- Result: Local validation passed and new TestSprite plans are ready.
+- Result: Local validation passed and generic TestSprite plans are ready.

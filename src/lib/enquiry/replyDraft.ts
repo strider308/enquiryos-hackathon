@@ -11,11 +11,12 @@ const responses = {
   general: "Thanks for getting in touch with us.",
 };
 
-export function generateReplyDraft(input: EnquiryInput, classification: Classification, business: Pick<BusinessProfile, "name" | "tone">): string {
+export function generateReplyDraft(input: EnquiryInput, classification: Classification, business: Pick<BusinessProfile, "name" | "tone"> & Partial<Pick<BusinessProfile, "commonMissingInformation" | "preferredCTA">>): string {
   if (classification.intent === "spam") return responses.spam;
   const greeting = business.tone === "professional" ? `Hello ${input.customerName},` : `Hi ${input.customerName},`;
+  const missingInformation = business.commonMissingInformation?.length ? business.commonMissingInformation : classification.missingInfo;
   const question = classification.missingInfo.length
-    ? ` Could you share your ${classification.missingInfo.join(" and ")}?`
+    ? ` Could you share your ${missingInformation.join(", ")}?`
     : "";
   return `${greeting} thanks for contacting ${business.name}. ${responses[classification.intent]}${question} Reply here and we’ll take the next step with you.`;
 }

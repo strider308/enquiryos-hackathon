@@ -33,6 +33,8 @@ export interface Business {
   pricingStyle: string;
   preferredCTA: string;
   riskPolicy: string;
+  followUpTiming: string;
+  commonMissingInformation: string[];
 }
 
 export type BusinessProfile = Business;
@@ -97,11 +99,12 @@ export interface AuditResult {
   averageResponseDelay: number;
 }
 
-export type VerticalId = "salon" | "clinic" | "restaurant";
+export type BusinessTemplateId = "appointment" | "quote" | "event" | "product-service" | "education" | "local-service";
 
-export interface VerticalDemoPack {
-  id: VerticalId;
+export interface BusinessTemplate {
+  id: BusinessTemplateId;
   label: string;
+  examples: string[];
   business: Business;
   commonEnquiries: string[];
   sampleHighIntentEnquiry: string;

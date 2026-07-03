@@ -100,11 +100,13 @@ const loops = [
   ["Loop 007", "Loop Evidence Center deployed and passed 13/13 TestSprite steps"],
   ["Loop 008", "Moat-driven workflow added and locally validated"],
   ["Loop 009", "Moat workflow deployed; four positive-evidence plans passed"],
+  ["Loop 010", "Vertical examples generalized into configurable small-business templates"],
 ];
 
 const pendingPlans = [
-  "vertical-demo-pack-switching.json",
-  "owner-approval-cockpit.json",
+  "business-template-switching.json",
+  "custom-business-profile.json",
+  "generic-approval-cockpit.json",
   "reply-quality-follow-up.json",
 ];
 
@@ -161,8 +163,8 @@ export default function LoopEvidencePage() {
 
       <section className="mt-12 rounded-2xl border border-dashed border-stone-300 p-7">
         <h2 className="text-2xl font-bold">Next verification loop</h2>
-        <p className="mt-2 text-stone-600">The vertical and owner-cockpit plans are ready locally and remain pending until deployment.</p>
-        <ul className="mt-5 grid gap-3 md:grid-cols-3">{pendingPlans.map((plan) => <li key={plan} className="rounded-xl bg-white p-4"><span className="mb-2 inline-block rounded-full bg-amber-100 px-2 py-1 text-xs font-bold text-amber-900">Pending</span><span className="block break-words text-sm font-semibold">{plan}</span></li>)}</ul>
+        <p className="mt-2 text-stone-600">The configurable business-template plans are ready locally and remain pending until deployment.</p>
+        <ul className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-4">{pendingPlans.map((plan) => <li key={plan} className="rounded-xl bg-white p-4"><span className="mb-2 inline-block rounded-full bg-amber-100 px-2 py-1 text-xs font-bold text-amber-900">Pending</span><span className="block break-words text-sm font-semibold">{plan}</span></li>)}</ul>
       </section>
 
       <section className="mt-12 rounded-2xl bg-white p-7">

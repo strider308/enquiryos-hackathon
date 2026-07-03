@@ -1,14 +1,15 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { classifyEnquiry } from "@/lib/enquiry/classifier";
+import { loadCustomBusiness } from "@/lib/enquiry/customBusinessProfile";
 import { demoBusiness } from "@/lib/enquiry/demoData";
 import { generateReplyDraft } from "@/lib/enquiry/replyDraft";
 import { recommendFollowUp } from "@/lib/enquiry/followUps";
 import { detectRiskFlags } from "@/lib/enquiry/riskFlags";
 import { addEnquiry } from "@/lib/enquiry/store";
-import type { Channel, Classification, EnquiryInput, Urgency } from "@/lib/enquiry/types";
+import type { Business, Channel, Classification, EnquiryInput, Urgency } from "@/lib/enquiry/types";
 
 const initial: EnquiryInput = { customerName: "", channel: "" as Channel, message: "", urgency: "" as Urgency, budgetTimeline: "" };
 
@@ -16,6 +17,12 @@ export default function NewEnquiryPage() {
   const [input, setInput] = useState(initial);
   const [errors, setErrors] = useState<string[]>([]);
   const [result, setResult] = useState<{ classification: Classification; reply: string; saved: boolean }>();
+  const [business, setBusiness] = useState<Business>(demoBusiness);
+
+  useEffect(() => {
+    const saved = loadCustomBusiness();
+    if (saved) setBusiness(saved.business);
+  }, []);
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -28,11 +35,11 @@ export default function NewEnquiryPage() {
     setErrors(validation);
     if (validation.length) { setResult(undefined); return; }
     const classification = classifyEnquiry(input);
-    const reply = generateReplyDraft(input, classification, demoBusiness);
+    const reply = generateReplyDraft(input, classification, business);
     const riskFlags = detectRiskFlags(input.message);
     const enquiry = {
       id: crypto.randomUUID(),
-      businessId: demoBusiness.id,
+      businessId: business.id,
       name: input.customerName.trim(),
       channel: input.channel,
       message: input.message.trim(),

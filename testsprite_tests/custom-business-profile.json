@@ -1,0 +1,16 @@
+{
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
+  "type": "frontend",
+  "name": "Custom business profile",
+  "description": "Verify that an owner can customize and save a business workflow profile.",
+  "priority": "p0",
+  "planSteps": [
+    { "type": "action", "description": "Visit /workspace and confirm business-template-builder is visible." },
+    { "type": "action", "description": "Enter BrightFix Services in custom-business-name-input." },
+    { "type": "action", "description": "Enter Appliance repair in custom-business-category-input." },
+    { "type": "action", "description": "Enter AC repair, refrigerator repair in custom-services-input." },
+    { "type": "action", "description": "Click save-business-template-button." },
+    { "type": "assertion", "description": "Confirm active-business-template-label contains BrightFix Services." },
+    { "type": "assertion", "description": "Confirm owner-approval-cockpit remains visible for the customized profile." }
+  ]
+}

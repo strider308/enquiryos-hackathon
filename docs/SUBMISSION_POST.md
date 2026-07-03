@@ -10,7 +10,7 @@ TestSprite project: `enquiryos-hackathon`
 
 ## What it does:
 
-EnquiryOS turns messy business enquiries into structured leads, urgency labels, and ready-to-send replies. The demo captures a customer message, classifies intent and lead quality, drafts a response, persists the enquiry locally, and lets the owner update its status while dashboard metrics react.
+EnquiryOS is a configurable enquiry operating system for small businesses. It lets owners start from business templates, customize their workflow, and turn messy digital enquiries into a verified loop: classify, draft, edit, approve, and learn.
 
 EnquiryOS is positioned as an enquiry operating system, not a generic chatbot. The demo proves a moat-driven workflow: classify, draft, edit, approve, and learn from each owner-approved reply. TestSprite verifies the live production app, and `LOOP.md` records the real build/test/fix process.
 

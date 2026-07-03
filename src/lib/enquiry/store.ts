@@ -54,7 +54,8 @@ export function saveEnquiries(enquiries: DemoEnquiry[], businessId = demoBusines
 }
 
 export function addEnquiry(enquiry: DemoEnquiry): boolean {
-  return saveEnquiries([enquiry, ...loadEnquiries()], enquiry.businessId);
+  const defaults = enquiry.businessId === demoBusiness.id ? demoEnquiries : [];
+  return saveEnquiries([enquiry, ...loadEnquiries(defaults, enquiry.businessId)], enquiry.businessId);
 }
 
 export function resetEnquiries(defaults = demoEnquiries, learningDefaults = demoLearningEvents, businessId = demoBusiness.id): DemoEnquiry[] {

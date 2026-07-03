@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { approvalQueueLabels, groupApprovalQueues } from "@/lib/enquiry/approvalCockpit";
 import { scoreMissedLeads } from "@/lib/enquiry/auditScoring";
+import { businessTemplates } from "@/lib/enquiry/businessTemplates";
+import { buildCustomBusiness, loadCustomBusiness, saveCustomBusiness, type CustomBusinessFields } from "@/lib/enquiry/customBusinessProfile";
 import { demoEnquiries, demoLearningEvents, enquiryStatuses } from "@/lib/enquiry/demoData";
 import { buildFollowUpTimeline } from "@/lib/enquiry/followUpTimeline";
 import { createLearningEvent } from "@/lib/enquiry/learningEvents";
 import { scoreReplyQuality } from "@/lib/enquiry/replyQuality";
 import { loadEnquiries, loadLearningEvents, resetEnquiries, saveEnquiries, saveLearningEvents } from "@/lib/enquiry/store";
-import type { DemoEnquiry, EnquiryStatus, LearningEvent, Outcome, VerticalId } from "@/lib/enquiry/types";
-import { verticalDemoPacks } from "@/lib/enquiry/verticalPacks";
+import type { Business, BusinessTemplateId, DemoEnquiry, EnquiryStatus, LearningEvent, Outcome } from "@/lib/enquiry/types";
 
 const badge: Record<EnquiryStatus, string> = {
   New: "bg-blue-100 text-blue-800",
@@ -21,20 +22,46 @@ const badge: Record<EnquiryStatus, string> = {
   Spam: "bg-red-100 text-red-800",
 };
 
+function fieldsFromBusiness(business: Business): CustomBusinessFields {
+  return {
+    name: business.name,
+    category: business.type,
+    services: business.services.join(", "),
+    pricingStyle: business.pricingStyle,
+    bookingStyle: business.bookingMethod,
+    tone: business.tone,
+    preferredCTA: business.preferredCTA,
+    followUpTiming: business.followUpTiming,
+    riskPolicy: business.riskPolicy,
+  };
+}
+
 export default function WorkspacePage() {
   const [enquiries, setEnquiries] = useState<DemoEnquiry[]>(demoEnquiries);
   const [learningEvents, setLearningEvents] = useState<LearningEvent[]>(demoLearningEvents);
   const [selectedId, setSelectedId] = useState(demoEnquiries[0].id);
-  const [activeVertical, setActiveVertical] = useState<VerticalId>("salon");
+  const [activeTemplate, setActiveTemplate] = useState<BusinessTemplateId>("appointment");
+  const [activeBusiness, setActiveBusiness] = useState<Business>(businessTemplates.appointment.business);
+  const [customFields, setCustomFields] = useState<CustomBusinessFields>(() => fieldsFromBusiness(businessTemplates.appointment.business));
 
   useEffect(() => {
+    const saved = loadCustomBusiness();
+    if (saved && businessTemplates[saved.templateId]) {
+      const pack = businessTemplates[saved.templateId];
+      setActiveTemplate(saved.templateId);
+      setActiveBusiness(saved.business);
+      setCustomFields(fieldsFromBusiness(saved.business));
+      setEnquiries(loadEnquiries(pack.enquiries, saved.business.id));
+      setLearningEvents(loadLearningEvents([pack.learningEvent], saved.business.id));
+      return;
+    }
     setEnquiries(loadEnquiries());
     setLearningEvents(loadLearningEvents());
   }, []);
 
   const selected = enquiries.find((item) => item.id === selectedId) ?? enquiries[0];
-  const activePack = verticalDemoPacks[activeVertical];
-  const audit = useMemo(() => scoreMissedLeads(enquiries, activePack.business.id), [enquiries, activePack.business.id]);
+  const activePack = businessTemplates[activeTemplate];
+  const audit = useMemo(() => scoreMissedLeads(enquiries, activeBusiness.id), [enquiries, activeBusiness.id]);
   const queues = useMemo(() => groupApprovalQueues(enquiries), [enquiries]);
   const replyQuality = useMemo(() => selected ? scoreReplyQuality(selected) : null, [selected]);
   const timeline = useMemo(() => selected ? buildFollowUpTimeline(selected) : [], [selected]);
@@ -48,7 +75,7 @@ export default function WorkspacePage() {
   function updateEnquiry(id: string, change: Partial<DemoEnquiry>) {
     const updated = enquiries.map((item) => item.id === id ? { ...item, ...change } : item);
     setEnquiries(updated);
-    saveEnquiries(updated, activePack.business.id);
+    saveEnquiries(updated, activeBusiness.id);
   }
 
   function approveReply() {
@@ -59,25 +86,45 @@ export default function WorkspacePage() {
     if (event) {
       const updatedEvents = [event, ...learningEvents];
       setLearningEvents(updatedEvents);
-      saveLearningEvents(updatedEvents, activePack.business.id);
+      saveLearningEvents(updatedEvents, activeBusiness.id);
     }
   }
 
   function resetDemo() {
     const learningDefaults = [activePack.learningEvent];
     const reset = resetEnquiries(activePack.enquiries, learningDefaults, activePack.business.id);
+    setActiveBusiness(activePack.business);
+    setCustomFields(fieldsFromBusiness(activePack.business));
     setEnquiries(reset);
     setLearningEvents(learningDefaults);
     setSelectedId(reset[0].id);
   }
 
-  function selectVertical(id: VerticalId) {
-    const pack = verticalDemoPacks[id];
+  function selectTemplate(id: BusinessTemplateId) {
+    const pack = businessTemplates[id];
     const nextEnquiries = loadEnquiries(pack.enquiries, pack.business.id);
-    setActiveVertical(id);
+    setActiveTemplate(id);
+    setActiveBusiness(pack.business);
+    setCustomFields(fieldsFromBusiness(pack.business));
     setEnquiries(nextEnquiries);
     setLearningEvents(loadLearningEvents([pack.learningEvent], pack.business.id));
     setSelectedId(nextEnquiries[0].id);
+  }
+
+  function saveProfile() {
+    const business = buildCustomBusiness(activePack, customFields);
+    const nextEnquiries = enquiries.map((item) => ({ ...item, businessId: business.id }));
+    const nextEvents = learningEvents.map((item) => ({ ...item, businessId: business.id }));
+    setActiveBusiness(business);
+    setEnquiries(nextEnquiries);
+    setLearningEvents(nextEvents);
+    saveCustomBusiness(activeTemplate, business);
+    saveEnquiries(nextEnquiries, business.id);
+    saveLearningEvents(nextEvents, business.id);
+  }
+
+  function updateField<K extends keyof CustomBusinessFields>(field: K, value: CustomBusinessFields[K]) {
+    setCustomFields((current) => ({ ...current, [field]: value }));
   }
 
   return (
@@ -90,14 +137,28 @@ export default function WorkspacePage() {
         </div>
       </div>
 
-      <section className="mt-10 rounded-2xl border border-stone-200 bg-white p-6">
-        <div data-testid="vertical-demo-selector" className="flex flex-wrap gap-2" aria-label="Choose demo vertical">
-          {(Object.keys(verticalDemoPacks) as VerticalId[]).map((id) => <button key={id} data-testid={`vertical-option-${id}`} type="button" onClick={() => selectVertical(id)} className={`rounded-full px-4 py-2 text-sm font-bold ${activeVertical === id ? "bg-teal-800 text-white" : "bg-stone-100 text-stone-700"}`}>{verticalDemoPacks[id].label}</button>)}
+      <section data-testid="business-template-builder" className="mt-10 rounded-2xl border border-stone-200 bg-white p-6">
+        <h2 className="text-2xl font-bold">Configure EnquiryOS for any small business</h2>
+        <p data-testid="customizable-scope-note" className="mt-2 text-stone-600">Start from a template, then customize the workflow.</p>
+        <div data-testid="business-template-selector" className="mt-5 flex flex-wrap gap-2" aria-label="Choose business template">
+          {(Object.keys(businessTemplates) as BusinessTemplateId[]).map((id) => <button key={id} data-testid={`template-option-${id}`} type="button" onClick={() => selectTemplate(id)} className={`rounded-full px-4 py-2 text-sm font-bold ${activeTemplate === id ? "bg-teal-800 text-white" : "bg-stone-100 text-stone-700"}`}>{businessTemplates[id].label}</button>)}
         </div>
-        <p data-testid="active-vertical-label" className="mt-5 text-sm font-bold uppercase tracking-widest text-teal-700">Active vertical: {activePack.label}</p>
-        <p className="text-sm text-stone-500">Demo business profile</p>
-        <h2 className="mt-1 text-xl font-bold">{activePack.business.name}</h2>
-        <p className="mt-1 text-stone-600">{activePack.business.type} · {activePack.business.tone} tone · {activePack.business.bookingMethod}</p>
+        <p data-testid="active-business-template-label" className="mt-5 text-sm font-bold uppercase tracking-widest text-teal-700">Active business template: {activeBusiness.name} · {activePack.label}</p>
+        <p className="mt-1 text-sm text-stone-500">Examples: {activePack.examples.join(", ")}</p>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          <label className="text-sm font-semibold">Business name<input data-testid="custom-business-name-input" value={customFields.name} onChange={(event) => updateField("name", event.target.value)} className="mt-1 block w-full rounded-lg border border-stone-300 p-3 font-normal" /></label>
+          <label className="text-sm font-semibold">Business category<input data-testid="custom-business-category-input" value={customFields.category} onChange={(event) => updateField("category", event.target.value)} className="mt-1 block w-full rounded-lg border border-stone-300 p-3 font-normal" /></label>
+          <label className="text-sm font-semibold">Services / products<input data-testid="custom-services-input" value={customFields.services} onChange={(event) => updateField("services", event.target.value)} className="mt-1 block w-full rounded-lg border border-stone-300 p-3 font-normal" /></label>
+          <label className="text-sm font-semibold">Pricing style<input data-testid="custom-pricing-style-input" value={customFields.pricingStyle} onChange={(event) => updateField("pricingStyle", event.target.value)} className="mt-1 block w-full rounded-lg border border-stone-300 p-3 font-normal" /></label>
+          <label className="text-sm font-semibold">Booking style<input data-testid="custom-booking-style-input" value={customFields.bookingStyle} onChange={(event) => updateField("bookingStyle", event.target.value)} className="mt-1 block w-full rounded-lg border border-stone-300 p-3 font-normal" /></label>
+          <label className="text-sm font-semibold">Preferred tone<select data-testid="custom-tone-select" value={customFields.tone} onChange={(event) => updateField("tone", event.target.value as Business["tone"])} className="mt-1 block w-full rounded-lg border border-stone-300 bg-white p-3 font-normal"><option value="friendly">Friendly</option><option value="professional">Professional</option></select></label>
+          <label className="text-sm font-semibold">Preferred CTA<input data-testid="custom-cta-input" value={customFields.preferredCTA} onChange={(event) => updateField("preferredCTA", event.target.value)} className="mt-1 block w-full rounded-lg border border-stone-300 p-3 font-normal" /></label>
+          <label className="text-sm font-semibold">Follow-up timing<input value={customFields.followUpTiming} onChange={(event) => updateField("followUpTiming", event.target.value)} className="mt-1 block w-full rounded-lg border border-stone-300 p-3 font-normal" /></label>
+          <label className="text-sm font-semibold md:col-span-2">Owner review policy<input value={customFields.riskPolicy} onChange={(event) => updateField("riskPolicy", event.target.value)} className="mt-1 block w-full rounded-lg border border-stone-300 p-3 font-normal" /></label>
+        </div>
+        <button data-testid="save-business-template-button" type="button" onClick={saveProfile} className="mt-5 rounded-lg bg-teal-800 px-5 py-3 font-bold text-white">Save customized profile</button>
+        <p data-testid="business-scope-note" className="mt-5 rounded-xl bg-teal-50 p-4 text-sm font-semibold text-teal-950">EnquiryOS is template-driven: the same configure → classify → draft → edit → approve → learn loop can be customized for many enquiry-heavy small businesses.</p>
+        <p className="mt-1 text-stone-600">{activeBusiness.type} · {activeBusiness.tone} tone · {activeBusiness.bookingMethod}</p>
       </section>
 
       <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Enquiry metrics">
@@ -197,10 +258,10 @@ export default function WorkspacePage() {
       <section data-testid="business-memory-panel" className="mt-12 rounded-2xl bg-amber-100 p-7">
         <p className="text-sm font-bold uppercase tracking-widest text-amber-900">Business memory</p><h2 className="mt-1 text-2xl font-bold">What EnquiryOS has learned</h2>
         <dl className="mt-5 grid gap-4 md:grid-cols-2">
-          <div data-testid="business-memory-tone"><dt className="text-sm text-stone-600">Preferred tone</dt><dd className="font-bold capitalize">{activePack.business.tone}</dd></div>
-          <div data-testid="business-memory-pricing-style"><dt className="text-sm text-stone-600">Pricing style</dt><dd className="font-bold">{activePack.business.pricingStyle}</dd></div>
-          <div data-testid="business-memory-cta"><dt className="text-sm text-stone-600">Preferred CTA</dt><dd className="font-bold">{activePack.business.preferredCTA}</dd></div>
-          <div data-testid="business-memory-follow-up-style"><dt className="text-sm text-stone-600">Follow-up style</dt><dd className="font-bold">Fast for hot leads; owner-reviewed for risk</dd></div>
+          <div data-testid="business-memory-tone"><dt className="text-sm text-stone-600">Preferred tone</dt><dd className="font-bold capitalize">{activeBusiness.tone}</dd></div>
+          <div data-testid="business-memory-pricing-style"><dt className="text-sm text-stone-600">Pricing style</dt><dd className="font-bold">{activeBusiness.pricingStyle}</dd></div>
+          <div data-testid="business-memory-cta"><dt className="text-sm text-stone-600">Preferred CTA</dt><dd className="font-bold">{activeBusiness.preferredCTA}</dd></div>
+          <div data-testid="business-memory-follow-up-style"><dt className="text-sm text-stone-600">Follow-up style</dt><dd className="font-bold">{activeBusiness.followUpTiming}</dd></div>
           <div><dt className="text-sm text-stone-600">Repeated objections</dt><dd className="font-bold">Price clarity and available booking slots</dd></div>
           <div data-testid="business-memory-best-pattern"><dt className="text-sm text-stone-600">Best-performing reply pattern</dt><dd className="font-bold">{learningEvents[0]?.pattern ?? "No owner edits learned yet"}</dd></div>
         </dl>

@@ -27,7 +27,7 @@ https://enquiryos-hackathon.vercel.app/loop
 
 EnquiryOS Hackathon Edition is a lightweight enquiry operating system for small businesses. It turns messy DMs, forms, and WhatsApp-style messages into a structured workflow:
 
-`classify → draft → edit → approve → learn`
+`configure → classify → draft → edit → approve → learn`
 
 This hackathon edition is intentionally not a full CRM, not a WhatsApp bot, and not a generic chatbot. It is a focused demo showing how every enquiry can become a workflow, and every owner-approved edit can become business memory.
 
@@ -87,15 +87,17 @@ This hackathon edition is intentionally not a full CRM, not a WhatsApp bot, and 
 - Flags risky messages for owner review
 - Audits missed high-intent leads and overdue follow-ups
 
-## Vertical demo packs
+## Configurable small-business workflows
 
-The workspace can switch between three deterministic business packs:
+EnquiryOS is not built for one industry. It is a template-driven enquiry operating system for appointment-based, quote-based, event/booking, product/service, education/coaching, local service, and other enquiry-heavy small businesses.
 
-- **Bridal / salon:** packages, date availability, consultations, payment review
-- **Clinic / appointments:** fees, slots, symptom escalation, no diagnosis in chat
-- **Restaurant / events:** guest packages, dates, deposits, complaints
+## Business Template Builder
 
-Each pack changes the business profile, inbox, risk examples, learning event, business memory, and missed-lead audit without external integrations.
+Judges can start from one of six generic templates, then customize the business name, category, services, pricing style, booking style, tone, CTA, follow-up timing, and owner-review policy. The selected profile drives the sample inbox, missing-information prompts, follow-ups, approval queues, business memory, and audit evidence.
+
+## Why this generalizes
+
+Most small businesses face the same workflow problem: customers ask questions across digital channels; owners must understand intent, reply safely and quickly, collect missing details, remember follow-ups, and turn repeated owner preferences into reusable business memory. EnquiryOS applies one configurable `configure → classify → draft → edit → approve → learn` loop to those common needs.
 
 ## Owner approval cockpit
 
@@ -162,10 +164,11 @@ The original validation plan remains marked blocked because that is the actual T
 - Minimal positive-evidence alternates passed for both mismatches.
 - No app behavior was changed to manufacture a passing result.
 
-### Pending vertical/cockpit TestSprite plans
+### Pending configurable-workflow TestSprite plans
 
-- `vertical-demo-pack-switching.json` — Pending deployment and run
-- `owner-approval-cockpit.json` — Pending deployment and run
+- `business-template-switching.json` — Pending deployment and run
+- `custom-business-profile.json` — Pending deployment and run
+- `generic-approval-cockpit.json` — Pending deployment and run
 - `reply-quality-follow-up.json` — Pending deployment and run
 
 Plan design rationale: [docs/TESTSPRITE_PLAN_NOTES.md](docs/TESTSPRITE_PLAN_NOTES.md)
@@ -194,7 +197,7 @@ npm run test
 npm run build
 ```
 
-Current local result: all commands pass; Vitest reports 19/19 tests.
+Current local result: all commands pass; Vitest reports 25/25 tests.
 
 ## Demo Video
 

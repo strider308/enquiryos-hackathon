@@ -13,6 +13,11 @@
 - [x] README explains moat-driven product strategy
 - [x] README explains deterministic/mocked limitations
 - [x] README links to TestSprite evidence and Loop Evidence Center
+- [x] README explains configurable business-template strategy
+- [x] TestSprite plans exist for business template switching
+- [x] TestSprite plans exist for custom business profile
+- [x] TestSprite plans exist for generic approval cockpit
+- [x] No vertical-specific positioning remains as the main product story
 - [ ] demo.mp4 recorded and added
 - [x] Final public-safety check completed
 - [ ] Discord submission posted
