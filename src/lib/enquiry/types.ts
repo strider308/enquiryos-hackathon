@@ -96,3 +96,17 @@ export interface AuditResult {
   unansweredHighIntent: number;
   averageResponseDelay: number;
 }
+
+export type VerticalId = "salon" | "clinic" | "restaurant";
+
+export interface VerticalDemoPack {
+  id: VerticalId;
+  label: string;
+  business: Business;
+  commonEnquiries: string[];
+  sampleHighIntentEnquiry: string;
+  sampleRiskyEnquiry: string;
+  enquiries: Enquiry[];
+  auditFinding: AuditFinding;
+  learningEvent: LearningEvent;
+}

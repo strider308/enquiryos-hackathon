@@ -2,11 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { approvalQueueLabels, groupApprovalQueues } from "@/lib/enquiry/approvalCockpit";
 import { scoreMissedLeads } from "@/lib/enquiry/auditScoring";
-import { demoBusiness, demoEnquiries, demoLearningEvents, enquiryStatuses } from "@/lib/enquiry/demoData";
+import { demoEnquiries, demoLearningEvents, enquiryStatuses } from "@/lib/enquiry/demoData";
+import { buildFollowUpTimeline } from "@/lib/enquiry/followUpTimeline";
 import { createLearningEvent } from "@/lib/enquiry/learningEvents";
+import { scoreReplyQuality } from "@/lib/enquiry/replyQuality";
 import { loadEnquiries, loadLearningEvents, resetEnquiries, saveEnquiries, saveLearningEvents } from "@/lib/enquiry/store";
-import type { DemoEnquiry, EnquiryStatus, LearningEvent, Outcome } from "@/lib/enquiry/types";
+import type { DemoEnquiry, EnquiryStatus, LearningEvent, Outcome, VerticalId } from "@/lib/enquiry/types";
+import { verticalDemoPacks } from "@/lib/enquiry/verticalPacks";
 
 const badge: Record<EnquiryStatus, string> = {
   New: "bg-blue-100 text-blue-800",
@@ -21,6 +25,7 @@ export default function WorkspacePage() {
   const [enquiries, setEnquiries] = useState<DemoEnquiry[]>(demoEnquiries);
   const [learningEvents, setLearningEvents] = useState<LearningEvent[]>(demoLearningEvents);
   const [selectedId, setSelectedId] = useState(demoEnquiries[0].id);
+  const [activeVertical, setActiveVertical] = useState<VerticalId>("salon");
 
   useEffect(() => {
     setEnquiries(loadEnquiries());
@@ -28,7 +33,11 @@ export default function WorkspacePage() {
   }, []);
 
   const selected = enquiries.find((item) => item.id === selectedId) ?? enquiries[0];
-  const audit = useMemo(() => scoreMissedLeads(enquiries, demoBusiness.id), [enquiries]);
+  const activePack = verticalDemoPacks[activeVertical];
+  const audit = useMemo(() => scoreMissedLeads(enquiries, activePack.business.id), [enquiries, activePack.business.id]);
+  const queues = useMemo(() => groupApprovalQueues(enquiries), [enquiries]);
+  const replyQuality = useMemo(() => selected ? scoreReplyQuality(selected) : null, [selected]);
+  const timeline = useMemo(() => selected ? buildFollowUpTimeline(selected) : [], [selected]);
   const metrics = [
     ["Total enquiries", enquiries.length, "metrics-total-enquiries"],
     ["Qualified leads", enquiries.filter((item) => item.status === "Qualified").length, "metrics-qualified-leads"],
@@ -39,7 +48,7 @@ export default function WorkspacePage() {
   function updateEnquiry(id: string, change: Partial<DemoEnquiry>) {
     const updated = enquiries.map((item) => item.id === id ? { ...item, ...change } : item);
     setEnquiries(updated);
-    saveEnquiries(updated);
+    saveEnquiries(updated, activePack.business.id);
   }
 
   function approveReply() {
@@ -50,15 +59,25 @@ export default function WorkspacePage() {
     if (event) {
       const updatedEvents = [event, ...learningEvents];
       setLearningEvents(updatedEvents);
-      saveLearningEvents(updatedEvents);
+      saveLearningEvents(updatedEvents, activePack.business.id);
     }
   }
 
   function resetDemo() {
-    const reset = resetEnquiries();
+    const learningDefaults = [activePack.learningEvent];
+    const reset = resetEnquiries(activePack.enquiries, learningDefaults, activePack.business.id);
     setEnquiries(reset);
-    setLearningEvents(demoLearningEvents);
+    setLearningEvents(learningDefaults);
     setSelectedId(reset[0].id);
+  }
+
+  function selectVertical(id: VerticalId) {
+    const pack = verticalDemoPacks[id];
+    const nextEnquiries = loadEnquiries(pack.enquiries, pack.business.id);
+    setActiveVertical(id);
+    setEnquiries(nextEnquiries);
+    setLearningEvents(loadLearningEvents([pack.learningEvent], pack.business.id));
+    setSelectedId(nextEnquiries[0].id);
   }
 
   return (
@@ -72,9 +91,13 @@ export default function WorkspacePage() {
       </div>
 
       <section className="mt-10 rounded-2xl border border-stone-200 bg-white p-6">
+        <div data-testid="vertical-demo-selector" className="flex flex-wrap gap-2" aria-label="Choose demo vertical">
+          {(Object.keys(verticalDemoPacks) as VerticalId[]).map((id) => <button key={id} data-testid={`vertical-option-${id}`} type="button" onClick={() => selectVertical(id)} className={`rounded-full px-4 py-2 text-sm font-bold ${activeVertical === id ? "bg-teal-800 text-white" : "bg-stone-100 text-stone-700"}`}>{verticalDemoPacks[id].label}</button>)}
+        </div>
+        <p data-testid="active-vertical-label" className="mt-5 text-sm font-bold uppercase tracking-widest text-teal-700">Active vertical: {activePack.label}</p>
         <p className="text-sm text-stone-500">Demo business profile</p>
-        <h2 className="mt-1 text-xl font-bold">{demoBusiness.name}</h2>
-        <p className="mt-1 text-stone-600">{demoBusiness.type} · {demoBusiness.tone} tone · {demoBusiness.bookingMethod}</p>
+        <h2 className="mt-1 text-xl font-bold">{activePack.business.name}</h2>
+        <p className="mt-1 text-stone-600">{activePack.business.type} · {activePack.business.tone} tone · {activePack.business.bookingMethod}</p>
       </section>
 
       <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Enquiry metrics">
@@ -103,6 +126,25 @@ export default function WorkspacePage() {
               </tr>
             ))}</tbody>
           </table>
+        </div>
+      </section>
+
+      <section data-testid="owner-approval-cockpit" className="mt-12">
+        <p className="text-sm font-bold uppercase tracking-widest text-teal-700">Owner approval cockpit</p>
+        <h2 className="mt-1 text-2xl font-bold">What needs a human decision</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {(Object.keys(approvalQueueLabels) as Array<keyof typeof approvalQueueLabels>).map((key) => {
+            const items = queues[key];
+            const testIds = {
+              readyReview: "approval-queue-ready-review",
+              riskReview: "approval-queue-risk-review",
+              missingInfo: "approval-queue-missing-info",
+              readySend: "approval-queue-ready-send",
+              followUpDue: "approval-queue-follow-up-due",
+              approvedToday: "approval-queue-approved-today",
+            };
+            return <article key={key} data-testid={testIds[key]} className="rounded-2xl border border-stone-200 bg-white p-5"><div className="flex items-center justify-between gap-3"><h3 className="font-bold">{approvalQueueLabels[key]}</h3><span className="rounded-full bg-teal-100 px-3 py-1 font-black text-teal-900">{items.length}</span></div><div className="mt-4 space-y-2">{items.slice(0, 2).map((item) => <button data-testid="approval-cockpit-item" key={item.id} type="button" onClick={() => setSelectedId(item.id)} className="block w-full rounded-lg bg-stone-100 p-3 text-left text-sm"><strong>{item.name}</strong><span className="block text-stone-600">{item.intent.replace("_", " ")} · {item.status}</span></button>)}{items.length === 0 && <p className="text-sm text-stone-500">No items in this queue.</p>}</div></article>;
+          })}
         </div>
       </section>
 
@@ -135,12 +177,16 @@ export default function WorkspacePage() {
 
         <article data-testid="draft-reply-panel" className="mt-5 rounded-xl bg-teal-950 p-5 text-white"><h3 className="font-bold">Deterministic draft reply</h3><p className="mt-3 leading-7 text-teal-50">{selected.draftReply}</p><p className="mt-3 text-xs text-teal-200">Demo only · owner approval required · no external message is sent</p></article>
 
+        {replyQuality && <article className="mt-5 rounded-xl border border-stone-200 p-5"><div className="flex items-end justify-between gap-4"><div><h3 className="font-bold">Reply quality</h3><p className="mt-1 text-sm text-stone-600">Deterministic checks before owner approval</p></div><p data-testid="reply-quality-score" className="text-3xl font-black text-teal-800">{replyQuality.score}/100</p></div><ul className="mt-4 grid gap-2 md:grid-cols-2">{replyQuality.reasons.map((reason) => <li data-testid="reply-quality-reason" key={reason} className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">✓ {reason}</li>)}</ul></article>}
+
         <label className="mt-5 block font-bold">Owner edit<textarea data-testid="owner-edit-textarea" value={selected.ownerEdit} onChange={(event) => updateEnquiry(selected.id, { ownerEdit: event.target.value })} className="mt-2 min-h-36 w-full rounded-xl border border-stone-300 p-4 font-normal" /></label>
         <div className="mt-4 flex flex-wrap gap-3">
           <button data-testid="approve-reply-button" type="button" onClick={approveReply} className="rounded-lg bg-teal-800 px-5 py-3 font-bold text-white">Approve reply</button>
           <label className="font-semibold">Outcome<select data-testid="outcome-select" value={selected.outcome} onChange={(event) => updateEnquiry(selected.id, { outcome: event.target.value as Outcome })} className="ml-2 rounded-lg border border-stone-300 bg-white px-3 py-3">{["Pending", "Booked", "Won", "Lost", "No response"].map((outcome) => <option key={outcome}>{outcome}</option>)}</select></label>
         </div>
         {selected.approvedReply && <article data-testid="approved-reply-panel" className="mt-5 rounded-xl bg-emerald-100 p-5 text-emerald-950"><h3 className="font-bold">Approved reply</h3><p className="mt-3 leading-7">{selected.approvedReply}</p><p className="mt-3 text-sm font-semibold">Approval recorded locally. No message was sent.</p></article>}
+
+        <article data-testid="follow-up-timeline" className="mt-5 rounded-xl bg-stone-100 p-5"><h3 className="font-bold">Follow-up timeline</h3><ol className="mt-4 grid gap-3 md:grid-cols-2">{timeline.map((event) => <li data-testid="timeline-event" key={event.label} className="rounded-lg bg-white p-4"><div className="flex items-center gap-2"><span className={`h-3 w-3 rounded-full ${event.complete ? "bg-emerald-600" : "bg-amber-500"}`} aria-hidden="true" /><strong>{event.label}</strong></div><p className="mt-2 text-sm text-stone-600">{event.detail}</p></li>)}</ol></article>
       </section>}
 
       <section data-testid="learning-log-section" className="mt-12">
@@ -151,9 +197,9 @@ export default function WorkspacePage() {
       <section data-testid="business-memory-panel" className="mt-12 rounded-2xl bg-amber-100 p-7">
         <p className="text-sm font-bold uppercase tracking-widest text-amber-900">Business memory</p><h2 className="mt-1 text-2xl font-bold">What EnquiryOS has learned</h2>
         <dl className="mt-5 grid gap-4 md:grid-cols-2">
-          <div data-testid="business-memory-tone"><dt className="text-sm text-stone-600">Preferred tone</dt><dd className="font-bold capitalize">{demoBusiness.tone}</dd></div>
-          <div data-testid="business-memory-pricing-style"><dt className="text-sm text-stone-600">Pricing style</dt><dd className="font-bold">{demoBusiness.pricingStyle}</dd></div>
-          <div data-testid="business-memory-cta"><dt className="text-sm text-stone-600">Preferred CTA</dt><dd className="font-bold">{demoBusiness.preferredCTA}</dd></div>
+          <div data-testid="business-memory-tone"><dt className="text-sm text-stone-600">Preferred tone</dt><dd className="font-bold capitalize">{activePack.business.tone}</dd></div>
+          <div data-testid="business-memory-pricing-style"><dt className="text-sm text-stone-600">Pricing style</dt><dd className="font-bold">{activePack.business.pricingStyle}</dd></div>
+          <div data-testid="business-memory-cta"><dt className="text-sm text-stone-600">Preferred CTA</dt><dd className="font-bold">{activePack.business.preferredCTA}</dd></div>
           <div data-testid="business-memory-follow-up-style"><dt className="text-sm text-stone-600">Follow-up style</dt><dd className="font-bold">Fast for hot leads; owner-reviewed for risk</dd></div>
           <div><dt className="text-sm text-stone-600">Repeated objections</dt><dd className="font-bold">Price clarity and available booking slots</dd></div>
           <div data-testid="business-memory-best-pattern"><dt className="text-sm text-stone-600">Best-performing reply pattern</dt><dd className="font-bold">{learningEvents[0]?.pattern ?? "No owner edits learned yet"}</dd></div>

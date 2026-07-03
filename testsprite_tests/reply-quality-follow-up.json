@@ -1,0 +1,12 @@
+{
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
+  "type": "frontend",
+  "name": "Reply quality and follow-up timeline",
+  "description": "Verify deterministic reply quality evidence and workflow timeline are visible.",
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Visit /workspace and click the first open-enquiry-detail-button." },
+    { "type": "assertion", "description": "Confirm enquiry-detail-panel, reply-quality-score, and at least one reply-quality-reason are visible." },
+    { "type": "assertion", "description": "Confirm follow-up-timeline and at least one timeline-event are visible." }
+  ]
+}

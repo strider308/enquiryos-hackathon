@@ -87,6 +87,28 @@ This hackathon edition is intentionally not a full CRM, not a WhatsApp bot, and 
 - Flags risky messages for owner review
 - Audits missed high-intent leads and overdue follow-ups
 
+## Vertical demo packs
+
+The workspace can switch between three deterministic business packs:
+
+- **Bridal / salon:** packages, date availability, consultations, payment review
+- **Clinic / appointments:** fees, slots, symptom escalation, no diagnosis in chat
+- **Restaurant / events:** guest packages, dates, deposits, complaints
+
+Each pack changes the business profile, inbox, risk examples, learning event, business memory, and missed-lead audit without external integrations.
+
+## Owner approval cockpit
+
+The cockpit groups live demo enquiries into ready-for-review, risk-review, missing-information, ready-to-send, follow-up-due, and approved-today queues. Selecting an item opens the existing owner approval detail workflow.
+
+## Reply quality score
+
+Each open enquiry receives a deterministic score out of 100 based on acknowledgement, intent coverage, missing-information capture, CTA quality, risk controls, and avoidance of overpromising.
+
+## Follow-up timeline
+
+The detail view shows visible workflow events from receipt and classification through draft, owner review, approval, follow-up, and outcome.
+
 This public hackathon build uses no external AI API, backend, login, or database.
 
 ## Why It Fits TestSprite Hackathon S3
@@ -140,6 +162,12 @@ The original validation plan remains marked blocked because that is the actual T
 - Minimal positive-evidence alternates passed for both mismatches.
 - No app behavior was changed to manufacture a passing result.
 
+### Pending vertical/cockpit TestSprite plans
+
+- `vertical-demo-pack-switching.json` — Pending deployment and run
+- `owner-approval-cockpit.json` — Pending deployment and run
+- `reply-quality-follow-up.json` — Pending deployment and run
+
 Plan design rationale: [docs/TESTSPRITE_PLAN_NOTES.md](docs/TESTSPRITE_PLAN_NOTES.md)
 
 ## Strategy document
@@ -166,7 +194,7 @@ npm run test
 npm run build
 ```
 
-Current local result: all commands pass; Vitest reports 14/14 tests.
+Current local result: all commands pass; Vitest reports 19/19 tests.
 
 ## Demo Video
 

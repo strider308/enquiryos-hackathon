@@ -16,7 +16,7 @@ describe("demo enquiry storage", () => {
     const updated = [{ ...demoEnquiries[0], status: "Qualified" as const }, ...demoEnquiries.slice(1)];
     expect(saveEnquiries(updated)).toBe(true);
     expect(loadEnquiries()[0].status).toBe("Qualified");
-    localStorage.setItem("enquiryos-demo-enquiries-v2", "{bad json");
+    localStorage.setItem("enquiryos-demo-enquiries-v3-aarohi-bridal", "{bad json");
     expect(loadEnquiries()).toEqual(demoEnquiries);
   });
 });

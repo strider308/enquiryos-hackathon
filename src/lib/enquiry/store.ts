@@ -3,8 +3,8 @@ import { recommendFollowUp } from "./followUps";
 import { detectRiskFlags } from "./riskFlags";
 import type { DemoEnquiry, EnquiryStatus, LearningEvent } from "./types";
 
-const enquiryKey = "enquiryos-demo-enquiries-v2";
-const learningKey = "enquiryos-demo-learning-v1";
+const enquiryKey = (businessId: string) => `enquiryos-demo-enquiries-v3-${businessId}`;
+const learningKey = (businessId: string) => `enquiryos-demo-learning-v2-${businessId}`;
 
 function normalize(item: Partial<DemoEnquiry> & { id: string; name: string }): DemoEnquiry {
   const message = item.message ?? "Demo enquiry imported from an earlier local session.";
@@ -32,21 +32,21 @@ function normalize(item: Partial<DemoEnquiry> & { id: string; name: string }): D
   return { ...enquiry, followUpRecommendation: enquiry.followUpRecommendation || recommendFollowUp(enquiry) };
 }
 
-export function loadEnquiries(): DemoEnquiry[] {
-  if (typeof window === "undefined") return demoEnquiries;
+export function loadEnquiries(defaults = demoEnquiries, businessId = demoBusiness.id): DemoEnquiry[] {
+  if (typeof window === "undefined") return defaults;
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem(enquiryKey) ?? "null");
+    const saved: unknown = JSON.parse(localStorage.getItem(enquiryKey(businessId)) ?? "null");
     return Array.isArray(saved) && saved.every((item) => item && typeof item.id === "string" && typeof item.name === "string")
       ? saved.map(normalize)
-      : demoEnquiries;
+      : defaults;
   } catch {
-    return demoEnquiries;
+    return defaults;
   }
 }
 
-export function saveEnquiries(enquiries: DemoEnquiry[]): boolean {
+export function saveEnquiries(enquiries: DemoEnquiry[], businessId = demoBusiness.id): boolean {
   try {
-    localStorage.setItem(enquiryKey, JSON.stringify(enquiries));
+    localStorage.setItem(enquiryKey(businessId), JSON.stringify(enquiries));
     return true;
   } catch {
     return false;
@@ -54,28 +54,28 @@ export function saveEnquiries(enquiries: DemoEnquiry[]): boolean {
 }
 
 export function addEnquiry(enquiry: DemoEnquiry): boolean {
-  return saveEnquiries([enquiry, ...loadEnquiries()]);
+  return saveEnquiries([enquiry, ...loadEnquiries()], enquiry.businessId);
 }
 
-export function resetEnquiries(): DemoEnquiry[] {
-  saveEnquiries(demoEnquiries);
-  saveLearningEvents(demoLearningEvents);
-  return demoEnquiries;
+export function resetEnquiries(defaults = demoEnquiries, learningDefaults = demoLearningEvents, businessId = demoBusiness.id): DemoEnquiry[] {
+  saveEnquiries(defaults, businessId);
+  saveLearningEvents(learningDefaults, businessId);
+  return defaults;
 }
 
-export function loadLearningEvents(): LearningEvent[] {
-  if (typeof window === "undefined") return demoLearningEvents;
+export function loadLearningEvents(defaults = demoLearningEvents, businessId = demoBusiness.id): LearningEvent[] {
+  if (typeof window === "undefined") return defaults;
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem(learningKey) ?? "null");
-    return Array.isArray(saved) ? saved as LearningEvent[] : demoLearningEvents;
+    const saved: unknown = JSON.parse(localStorage.getItem(learningKey(businessId)) ?? "null");
+    return Array.isArray(saved) ? saved as LearningEvent[] : defaults;
   } catch {
-    return demoLearningEvents;
+    return defaults;
   }
 }
 
-export function saveLearningEvents(events: LearningEvent[]): boolean {
+export function saveLearningEvents(events: LearningEvent[], businessId = demoBusiness.id): boolean {
   try {
-    localStorage.setItem(learningKey, JSON.stringify(events));
+    localStorage.setItem(learningKey(businessId), JSON.stringify(events));
     return true;
   } catch {
     return false;

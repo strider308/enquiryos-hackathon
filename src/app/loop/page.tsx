@@ -102,6 +102,12 @@ const loops = [
   ["Loop 009", "Moat workflow deployed; four positive-evidence plans passed"],
 ];
 
+const pendingPlans = [
+  "vertical-demo-pack-switching.json",
+  "owner-approval-cockpit.json",
+  "reply-quality-follow-up.json",
+];
+
 export default function LoopEvidencePage() {
   return (
     <main data-testid="loop-evidence-page" className="mx-auto max-w-6xl px-5 py-12">
@@ -151,6 +157,12 @@ export default function LoopEvidencePage() {
         <ol className="mt-5 grid gap-3 md:grid-cols-2">
           {loops.map(([loop, summary]) => <li key={loop} className="rounded-xl border border-stone-200 bg-white p-5"><span className="font-bold text-teal-800">{loop}</span><p className="mt-1 text-stone-600">{summary}</p></li>)}
         </ol>
+      </section>
+
+      <section className="mt-12 rounded-2xl border border-dashed border-stone-300 p-7">
+        <h2 className="text-2xl font-bold">Next verification loop</h2>
+        <p className="mt-2 text-stone-600">The vertical and owner-cockpit plans are ready locally and remain pending until deployment.</p>
+        <ul className="mt-5 grid gap-3 md:grid-cols-3">{pendingPlans.map((plan) => <li key={plan} className="rounded-xl bg-white p-4"><span className="mb-2 inline-block rounded-full bg-amber-100 px-2 py-1 text-xs font-bold text-amber-900">Pending</span><span className="block break-words text-sm font-semibold">{plan}</span></li>)}</ul>
       </section>
 
       <section className="mt-12 rounded-2xl bg-white p-7">
