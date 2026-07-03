@@ -1,0 +1,15 @@
+{
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
+  "type": "frontend",
+  "name": "Why not chatbot evidence",
+  "description": "Verify the visible product differentiation and bounded safety evidence.",
+  "priority": "p0",
+  "planSteps": [
+    { "type": "action", "description": "Visit /workspace and confirm workspace-page and why-not-chatbot-section are visible." },
+    { "type": "assertion", "description": "Confirm usp-workflow-point and usp-learning-point are visible." },
+    { "type": "assertion", "description": "Confirm usp-trust-point and usp-audit-point are visible." },
+    { "type": "assertion", "description": "Confirm performance-safety-evidence is visible." },
+    { "type": "assertion", "description": "Confirm evidence-no-external-ai is visible and contains No external AI calls." },
+    { "type": "assertion", "description": "Confirm evidence-live-testsprite is visible and contains TestSprite verifies live app behavior." }
+  ]
+}

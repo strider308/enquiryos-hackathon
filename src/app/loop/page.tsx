@@ -101,6 +101,7 @@ const loops = [
   ["Loop 008", "Moat-driven workflow added and locally validated"],
   ["Loop 009", "Moat workflow deployed; four positive-evidence plans passed"],
   ["Loop 010", "Vertical examples generalized into configurable small-business templates"],
+  ["Loop 011", "Judge-facing workflow, demo-path, USP, and safety evidence added"],
 ];
 
 const pendingPlans = [
@@ -108,6 +109,9 @@ const pendingPlans = [
   "custom-business-profile.json",
   "generic-approval-cockpit.json",
   "reply-quality-follow-up.json",
+  "workflow-architecture-map.json",
+  "judge-demo-path.json",
+  "why-not-chatbot-evidence.json",
 ];
 
 export default function LoopEvidencePage() {

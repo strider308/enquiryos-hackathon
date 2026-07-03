@@ -111,6 +111,27 @@ Each open enquiry receives a deterministic score out of 100 based on acknowledge
 
 The detail view shows visible workflow events from receipt and classification through draft, owner review, approval, follow-up, and outcome.
 
+## Workflow architecture
+
+The workspace maps the full TestSprite-verifiable flow: `configure business → classify → draft → edit → approve → learn → follow up → audit`. Each visible step explains the owner action, deterministic EnquiryOS behavior, and matching test evidence.
+
+## Judge demo path
+
+The workspace includes a visible 90-second judge demo path so reviewers can inspect the product workflow and reach the Loop Evidence Center without guessing what to click.
+
+## Why this is not just a chatbot
+
+EnquiryOS controls workflow rather than only generating text: owner approval is explicit, owner edits create learning events, risk review stays visible, and the missed-lead audit creates distribution value.
+
+## Performance and safety evidence
+
+- Deterministic local demo logic
+- No external AI calls
+- No real customer data required
+- Owner approval before send; the demo sends nothing externally
+- Risk flags for sensitive, complaint, medical, and high-promise language
+- Live production behavior verified with TestSprite
+
 This public hackathon build uses no external AI API, backend, login, or database.
 
 ## Why It Fits TestSprite Hackathon S3
@@ -170,6 +191,9 @@ The original validation plan remains marked blocked because that is the actual T
 - `custom-business-profile.json` — Pending deployment and run
 - `generic-approval-cockpit.json` — Pending deployment and run
 - `reply-quality-follow-up.json` — Pending deployment and run
+- `workflow-architecture-map.json` — Pending deployment and run
+- `judge-demo-path.json` — Pending deployment and run
+- `why-not-chatbot-evidence.json` — Pending deployment and run
 
 Plan design rationale: [docs/TESTSPRITE_PLAN_NOTES.md](docs/TESTSPRITE_PLAN_NOTES.md)
 

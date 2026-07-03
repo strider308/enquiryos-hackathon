@@ -18,6 +18,13 @@
 - [x] TestSprite plans exist for custom business profile
 - [x] TestSprite plans exist for generic approval cockpit
 - [x] No vertical-specific positioning remains as the main product story
+- [x] Workflow Architecture Map added
+- [x] Judge Demo Path added
+- [x] Why Not Chatbot evidence added
+- [x] Performance/safety evidence cards added
+- [x] TestSprite plan exists for workflow architecture map
+- [x] TestSprite plan exists for judge demo path
+- [x] TestSprite plan exists for why-not-chatbot evidence
 - [ ] demo.mp4 recorded and added
 - [x] Final public-safety check completed
 - [ ] Discord submission posted

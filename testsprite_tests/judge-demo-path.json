@@ -1,0 +1,15 @@
+{
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
+  "type": "frontend",
+  "name": "Judge demo path",
+  "description": "Verify the visible 90-second judge walkthrough and its explicit started state.",
+  "priority": "p0",
+  "planSteps": [
+    { "type": "action", "description": "Visit /workspace and confirm workspace-page and judge-demo-path are visible." },
+    { "type": "assertion", "description": "Confirm judge-demo-start is visible." },
+    { "type": "action", "description": "Click judge-demo-start." },
+    { "type": "assertion", "description": "Confirm judge-demo-progress contains Demo path started: 9 steps." },
+    { "type": "assertion", "description": "Confirm at least one judge-demo-step is visible." },
+    { "type": "assertion", "description": "Confirm judge-demo-loop-link is visible." }
+  ]
+}

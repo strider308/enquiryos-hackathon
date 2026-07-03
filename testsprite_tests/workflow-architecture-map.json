@@ -1,0 +1,14 @@
+{
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
+  "type": "frontend",
+  "name": "Workflow architecture map",
+  "description": "Verify the visible, TestSprite-verifiable EnquiryOS workflow architecture.",
+  "priority": "p0",
+  "planSteps": [
+    { "type": "action", "description": "Visit /workspace and confirm workspace-page and workflow-architecture-map are visible." },
+    { "type": "assertion", "description": "Confirm workflow-step-configure and workflow-step-classify are visible." },
+    { "type": "assertion", "description": "Confirm workflow-step-draft and workflow-step-approve are visible." },
+    { "type": "assertion", "description": "Confirm workflow-step-learn is visible." },
+    { "type": "assertion", "description": "Confirm workflow-testsprite-proof is visible and identifies TestSprite-verifiable evidence." }
+  ]
+}

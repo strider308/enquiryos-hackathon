@@ -22,6 +22,29 @@ const badge: Record<EnquiryStatus, string> = {
   Spam: "bg-red-100 text-red-800",
 };
 
+const workflowSteps = [
+  ["configure", "Configure business", "Select or customize a business template.", "Adapts missing-info checks, reply style, follow-ups, and audit scoring.", "Template switching and profile save."],
+  ["classify", "Classify", "Review intent, urgency, and matched rules.", "Turns messy text into structured workflow state.", "Classification and rationale UI."],
+  ["draft", "Draft", "Review the proposed response.", "Generates a deterministic reply draft.", "Draft reply panel."],
+  ["edit", "Edit", "Add business context or corrections.", "Keeps the owner in control of the final wording.", "Owner edit field."],
+  ["approve", "Approve", "Approve the reply before it is ready.", "Records approval locally; nothing is auto-sent.", "Approved reply visibility."],
+  ["learn", "Learn", "Review what changed after approval.", "Creates a learning event and updates business memory.", "Learning log visibility."],
+  ["follow-up", "Follow up", "Act on the recommended next step.", "Recommends timing and next action.", "Follow-up timeline."],
+  ["audit", "Audit", "Review lead leakage and recommended fixes.", "Finds unanswered, delayed, and missing-info enquiries.", "Audit evidence."],
+] as const;
+
+const judgeSteps = [
+  "Configure a business template.",
+  "Open a high-intent enquiry.",
+  "Review classification and matched rules.",
+  "Review risk flags and owner review policy.",
+  "Edit and approve the draft reply.",
+  "See learning event and business memory update.",
+  "Check approval cockpit and follow-up timeline.",
+  "Check missed-lead audit.",
+  "Open Loop Evidence Center.",
+];
+
 function fieldsFromBusiness(business: Business): CustomBusinessFields {
   return {
     name: business.name,
@@ -43,6 +66,7 @@ export default function WorkspacePage() {
   const [activeTemplate, setActiveTemplate] = useState<BusinessTemplateId>("appointment");
   const [activeBusiness, setActiveBusiness] = useState<Business>(businessTemplates.appointment.business);
   const [customFields, setCustomFields] = useState<CustomBusinessFields>(() => fieldsFromBusiness(businessTemplates.appointment.business));
+  const [demoStarted, setDemoStarted] = useState(false);
 
   useEffect(() => {
     const saved = loadCustomBusiness();
@@ -159,6 +183,55 @@ export default function WorkspacePage() {
         <button data-testid="save-business-template-button" type="button" onClick={saveProfile} className="mt-5 rounded-lg bg-teal-800 px-5 py-3 font-bold text-white">Save customized profile</button>
         <p data-testid="business-scope-note" className="mt-5 rounded-xl bg-teal-50 p-4 text-sm font-semibold text-teal-950">EnquiryOS is template-driven: the same configure → classify → draft → edit → approve → learn loop can be customized for many enquiry-heavy small businesses.</p>
         <p className="mt-1 text-stone-600">{activeBusiness.type} · {activeBusiness.tone} tone · {activeBusiness.bookingMethod}</p>
+      </section>
+
+      <section data-testid="workflow-architecture-map" className="mt-12">
+        <p className="text-sm font-bold uppercase tracking-widest text-teal-700">Build the loop</p>
+        <h2 className="mt-1 text-2xl font-bold">Workflow architecture</h2>
+        <p className="mt-2 text-stone-600">Configure business → classify → draft → edit → approve → learn → follow up → audit</p>
+        <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {workflowSteps.map(([id, title, owner, system, proof], index) => (
+            <article key={id} data-testid={`workflow-step-${id}`} className="rounded-2xl border border-stone-200 bg-white p-5">
+              <p className="text-xs font-bold uppercase tracking-widest text-teal-700">Step {index + 1}</p>
+              <h3 className="mt-2 font-bold">{title}</h3>
+              <p className="mt-3 text-sm"><strong>Owner:</strong> {owner}</p>
+              <p className="mt-2 text-sm"><strong>EnquiryOS:</strong> {system}</p>
+              <p data-testid="workflow-testsprite-proof" className="mt-2 text-sm text-stone-600"><strong>TestSprite:</strong> {proof}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section data-testid="judge-demo-path" className="mt-12 rounded-2xl bg-teal-950 p-7 text-white">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div><p className="text-sm font-bold uppercase tracking-widest text-amber-300">Judge guide</p><h2 className="mt-1 text-2xl font-bold">90-second judge demo path</h2></div>
+          <button data-testid="judge-demo-start" type="button" onClick={() => setDemoStarted(true)} className="rounded-lg bg-white px-5 py-3 font-bold text-teal-950">Start demo path</button>
+        </div>
+        <p data-testid="judge-demo-progress" className="mt-4 font-semibold">{demoStarted ? "Demo path started: 9 steps" : "Demo path ready: 9 steps"}</p>
+        <ol className="mt-5 grid gap-3 md:grid-cols-3">{judgeSteps.map((step, index) => <li data-testid="judge-demo-step" key={step} className="rounded-xl bg-white/10 p-4 text-sm"><strong>{index + 1}.</strong> {step}</li>)}</ol>
+        <Link data-testid="judge-demo-loop-link" href="/loop" className="mt-5 inline-block font-bold text-amber-300 underline underline-offset-4">Open Loop Evidence Center</Link>
+      </section>
+
+      <section data-testid="why-not-chatbot-section" className="mt-12">
+        <h2 className="text-2xl font-bold">Why this is not just a chatbot</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          <article data-testid="usp-workflow-point" className="rounded-2xl border border-stone-200 bg-white p-5"><h3 className="font-bold">Workflow</h3><p className="mt-2 text-stone-600">Chatbots generate text. EnquiryOS creates an owner-approved workflow from intake to outcome.</p></article>
+          <article data-testid="usp-learning-point" className="rounded-2xl border border-stone-200 bg-white p-5"><h3 className="font-bold">Learning</h3><p className="mt-2 text-stone-600">Owner edits become visible learning events and reusable business memory.</p></article>
+          <article data-testid="usp-trust-point" className="rounded-2xl border border-stone-200 bg-white p-5"><h3 className="font-bold">Trust</h3><p className="mt-2 text-stone-600">Risk review and owner approval remain visible before any reply is considered ready.</p></article>
+          <article data-testid="usp-audit-point" className="rounded-2xl border border-stone-200 bg-white p-5"><h3 className="font-bold">Audit</h3><p className="mt-2 text-stone-600">Missed-lead audits expose unanswered, delayed, and missing-information enquiries.</p></article>
+        </div>
+      </section>
+
+      <section data-testid="performance-safety-evidence" className="mt-12 rounded-2xl bg-amber-100 p-7">
+        <h2 className="text-2xl font-bold">Performance and safety evidence</h2>
+        <div className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <p data-testid="evidence-deterministic-logic" className="rounded-xl bg-white p-4 font-semibold">Deterministic local demo logic</p>
+          <p data-testid="evidence-no-external-ai" className="rounded-xl bg-white p-4 font-semibold">No external AI calls</p>
+          <p className="rounded-xl bg-white p-4 font-semibold">No real customer data required</p>
+          <p data-testid="evidence-owner-approval" className="rounded-xl bg-white p-4 font-semibold">Owner approval before send; demo sends nothing externally</p>
+          <p data-testid="evidence-risk-flags" className="rounded-xl bg-white p-4 font-semibold">Risk flags cover sensitive, complaint, medical, and high-promise language</p>
+          <p data-testid="evidence-live-testsprite" className="rounded-xl bg-white p-4 font-semibold">TestSprite verifies live app behavior</p>
+        </div>
       </section>
 
       <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Enquiry metrics">

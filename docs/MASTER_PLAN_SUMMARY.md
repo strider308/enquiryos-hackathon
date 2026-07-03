@@ -63,6 +63,15 @@ Future moats—ecosystem, network, scale, and physical infrastructure—are inte
 - The original validation verdict mismatch remains documented transparently.
 - A minimal validation plan passed and provides reliable visible evidence.
 
+## Judge-facing loop evidence
+
+- **Workflow Architecture Map:** exposes `configure → classify → draft → edit → approve → learn → follow up → audit`, with the owner action, product behavior, and TestSprite proof for each step.
+- **90-second Judge Demo Path:** gives reviewers a short, visible route through the product and Loop Evidence Center.
+- **Why Not Chatbot:** distinguishes workflow, learning, trust, and audit value from text generation alone.
+- **Performance and safety evidence:** states the deterministic, local, no-external-AI boundaries and visible owner-review controls without claiming production compliance.
+
+These sections exist because the hackathon judges the real CLI testing loop. Product behavior and its verification therefore need to be inspectable in the live app, not buried only in documentation.
+
 ## Demo script
 
 1. Start on the landing page.

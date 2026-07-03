@@ -14,6 +14,8 @@ EnquiryOS is a configurable enquiry operating system for small businesses. It le
 
 EnquiryOS is positioned as an enquiry operating system, not a generic chatbot. The demo proves a moat-driven workflow: classify, draft, edit, approve, and learn from each owner-approved reply. TestSprite verifies the live production app, and `LOOP.md` records the real build/test/fix process.
 
+The live workspace includes a workflow architecture map, a 90-second judge demo path, clear why-not-chatbot evidence, and bounded performance/safety notes so the configurable product and its TestSprite verification are easy to inspect.
+
 ## Build loop:
 
 Codex built the scoped Next.js application and validated it locally. The app was deployed to Vercel, then TestSprite exercised the production landing, enquiry, validation, and dashboard flows. Every iteration is recorded in `LOOP.md`.
