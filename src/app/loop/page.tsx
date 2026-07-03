@@ -78,6 +78,15 @@ const evidence = [
     id: "477bdc5c-d7e7-4929-a537-39f51228765f",
     report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/477bdc5c-d7e7-4929-a537-39f51228765f",
   },
+  { plan: "business-template-switching.json", status: "Passed", steps: "8/8", id: "7034c294-8b4b-4ba9-82c3-12677b17e6d9", report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/7034c294-8b4b-4ba9-82c3-12677b17e6d9" },
+  { plan: "custom-business-profile.json", status: "Passed", steps: "8/8", id: "b59fbb7f-34c7-4e6b-abfb-b784633ca830", report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/b59fbb7f-34c7-4e6b-abfb-b784633ca830" },
+  { plan: "generic-approval-cockpit.json", status: "Passed", steps: "7/7", id: "0989a046-7e08-44c2-9b12-a599e4de9095", report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/0989a046-7e08-44c2-9b12-a599e4de9095" },
+  { plan: "reply-quality-follow-up.json", status: "Passed", steps: "7/7", id: "be756ed3-1dc5-45ab-8bd6-bbac5b7b272c", report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/be756ed3-1dc5-45ab-8bd6-bbac5b7b272c" },
+  { plan: "workflow-architecture-map.json", status: "Blocked verdict mismatch", steps: "2/3; report says PASS", id: "81bf767b-2d2a-4baa-bf4d-792bd78808fa", report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/81bf767b-2d2a-4baa-bf4d-792bd78808fa" },
+  { plan: "workflow-architecture-map-minimal.json", status: "Blocked verdict mismatch", steps: "2/2 passed", id: "87f3407f-2ca4-4a0c-a99a-6aed82cd7bd4", report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/87f3407f-2ca4-4a0c-a99a-6aed82cd7bd4" },
+  { plan: "judge-demo-path.json", status: "Blocked verdict mismatch", steps: "5/7; report says PASS", id: "c22d674d-dadc-450a-a10f-7b26a103e4cd", report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/c22d674d-dadc-450a-a10f-7b26a103e4cd" },
+  { plan: "judge-demo-path-minimal.json", status: "Passed", steps: "5/5", id: "800647b4-a4a2-4713-8bc3-376687f8deb9", report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/800647b4-a4a2-4713-8bc3-376687f8deb9" },
+  { plan: "why-not-chatbot-evidence.json", status: "Passed", steps: "4/4", id: "15e97ce5-e797-46c1-836a-97e19d79f11b", report: "https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/15e97ce5-e797-46c1-836a-97e19d79f11b" },
 ];
 
 const proofs = [
@@ -102,16 +111,7 @@ const loops = [
   ["Loop 009", "Moat workflow deployed; four positive-evidence plans passed"],
   ["Loop 010", "Vertical examples generalized into configurable small-business templates"],
   ["Loop 011", "Judge-facing workflow, demo-path, USP, and safety evidence added"],
-];
-
-const pendingPlans = [
-  "business-template-switching.json",
-  "custom-business-profile.json",
-  "generic-approval-cockpit.json",
-  "reply-quality-follow-up.json",
-  "workflow-architecture-map.json",
-  "judge-demo-path.json",
-  "why-not-chatbot-evidence.json",
+  ["Loop 012", "Generic workflow and judge evidence deployed and verified; verdict mismatches documented"],
 ];
 
 export default function LoopEvidencePage() {
@@ -166,18 +166,17 @@ export default function LoopEvidencePage() {
       </section>
 
       <section className="mt-12 rounded-2xl border border-dashed border-stone-300 p-7">
-        <h2 className="text-2xl font-bold">Next verification loop</h2>
-        <p className="mt-2 text-stone-600">The configurable business-template plans are ready locally and remain pending until deployment.</p>
-        <ul className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-4">{pendingPlans.map((plan) => <li key={plan} className="rounded-xl bg-white p-4"><span className="mb-2 inline-block rounded-full bg-amber-100 px-2 py-1 text-xs font-bold text-amber-900">Pending</span><span className="block break-words text-sm font-semibold">{plan}</span></li>)}</ul>
+        <h2 className="text-2xl font-bold">Latest verification loop</h2>
+        <p className="mt-2 text-stone-600">Five original generic/judge plans passed directly. The judge-path minimal plan passed; workflow-map runs remain documented external verdict mismatches despite confirmed visible evidence.</p>
       </section>
 
       <section className="mt-12 rounded-2xl bg-white p-7">
         <h2 className="text-2xl font-bold">Repository evidence</h2>
-        <p className="mt-3 text-stone-600">README.md and LOOP.md are included at the repository root. Public GitHub URL pending.</p>
+        <p className="mt-3 text-stone-600">README.md and LOOP.md are included in the public repository.</p>
         <div className="mt-5 flex flex-wrap gap-3">
           <span className="rounded-lg border border-stone-300 px-4 py-2 font-semibold">README.md</span>
           <span className="rounded-lg border border-stone-300 px-4 py-2 font-semibold">LOOP.md</span>
-          <span className="rounded-lg border border-dashed border-stone-400 px-4 py-2 text-stone-600">GitHub: public URL pending</span>
+          <a href="https://github.com/strider308/enquiryos-hackathon" className="rounded-lg border border-stone-300 px-4 py-2 font-semibold text-teal-800">GitHub repository</a>
         </div>
       </section>
     </main>

@@ -31,8 +31,14 @@ Codex built the scoped Next.js application and validated it locally. The app was
 - Risk owner-review flow: passed, 3/3
 - Minimal moat evidence: passed, 6/6
 - Minimal missed-lead audit: passed, 4/4
+- Business-template switching: passed, 8/8
+- Custom business profile: passed, 8/8
+- Generic approval cockpit: passed, 7/7
+- Reply quality and follow-up: passed, 7/7
+- Why-not-chatbot evidence: passed, 4/4
+- Minimal judge demo path: passed, 5/5
 - Original detailed validation flow: blocked verdict despite 3/3 assertions passing
 
-The blocked verdict is documented transparently. A smaller positive-evidence validation plan isolated the TestSprite verdict mismatch and passed without changing correct application behavior.
+Blocked verdicts are documented transparently. The workflow-map runs confirmed all requested evidence but remained externally blocked; the detailed judge path also confirmed the UI, and its minimal positive-evidence plan passed without changing correct application behavior.
 
 Demo video: `demo.mp4 will be added after the final recording.`

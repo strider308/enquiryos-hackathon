@@ -175,6 +175,15 @@ Production URL: https://enquiryos-hackathon.vercel.app
 | moat-evidence-dashboard.json | Blocked verdict mismatch | 7/8; report says PASS | `ee26a0ad-d8fc-4c9d-be93-68ab5895b67d` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/ee26a0ad-d8fc-4c9d-be93-68ab5895b67d) |
 | missed-lead-audit.json | Blocked verdict mismatch | 3/4; report says PASS | `477bdc5c-d7e7-4929-a537-39f51228765f` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/477bdc5c-d7e7-4929-a537-39f51228765f) |
 | validation-errors.json | Blocked | 3/3 assertions passed | `2bd44a68-fba9-4de3-901d-2ffa3ba8567d` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/2bd44a68-fba9-4de3-901d-2ffa3ba8567d) |
+| business-template-switching.json | Passed | 8/8 | `7034c294-8b4b-4ba9-82c3-12677b17e6d9` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/7034c294-8b4b-4ba9-82c3-12677b17e6d9) |
+| custom-business-profile.json | Passed | 8/8 | `b59fbb7f-34c7-4e6b-abfb-b784633ca830` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/b59fbb7f-34c7-4e6b-abfb-b784633ca830) |
+| generic-approval-cockpit.json | Passed | 7/7 | `0989a046-7e08-44c2-9b12-a599e4de9095` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/0989a046-7e08-44c2-9b12-a599e4de9095) |
+| reply-quality-follow-up.json | Passed | 7/7 | `be756ed3-1dc5-45ab-8bd6-bbac5b7b272c` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/be756ed3-1dc5-45ab-8bd6-bbac5b7b272c) |
+| workflow-architecture-map.json | Blocked verdict mismatch | 2/3; report confirms all evidence | `81bf767b-2d2a-4baa-bf4d-792bd78808fa` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/81bf767b-2d2a-4baa-bf4d-792bd78808fa) |
+| workflow-architecture-map-minimal.json | Blocked verdict mismatch | 2/2 passed | `87f3407f-2ca4-4a0c-a99a-6aed82cd7bd4` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/87f3407f-2ca4-4a0c-a99a-6aed82cd7bd4) |
+| judge-demo-path.json | Blocked verdict mismatch | 5/7; report confirms PASS | `c22d674d-dadc-450a-a10f-7b26a103e4cd` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/c22d674d-dadc-450a-a10f-7b26a103e4cd) |
+| judge-demo-path-minimal.json | Passed | 5/5 | `800647b4-a4a2-4713-8bc3-376687f8deb9` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/800647b4-a4a2-4713-8bc3-376687f8deb9) |
+| why-not-chatbot-evidence.json | Passed | 4/4 | `15e97ce5-e797-46c1-836a-97e19d79f11b` | [View report](https://www.testsprite.com/dashboard/tests/7ecbbd0c-13f1-449e-be42-677f09ef5cc7/test/15e97ce5-e797-46c1-836a-97e19d79f11b) |
 
 The original validation plan remains marked blocked because that is the actual TestSprite verdict. Its assertions and observed app behavior passed; the minimal plan provides separate passing evidence for the same visible validation behavior.
 
@@ -185,15 +194,11 @@ The original validation plan remains marked blocked because that is the actual T
 - Minimal positive-evidence alternates passed for both mismatches.
 - No app behavior was changed to manufacture a passing result.
 
-### Pending configurable-workflow TestSprite plans
+### Generic workflow and judge-evidence verification
 
-- `business-template-switching.json` — Pending deployment and run
-- `custom-business-profile.json` — Pending deployment and run
-- `generic-approval-cockpit.json` — Pending deployment and run
-- `reply-quality-follow-up.json` — Pending deployment and run
-- `workflow-architecture-map.json` — Pending deployment and run
-- `judge-demo-path.json` — Pending deployment and run
-- `why-not-chatbot-evidence.json` — Pending deployment and run
+- Business templates, custom profile, approval cockpit, reply quality/follow-up, and why-not-chatbot plans passed directly.
+- The detailed judge-path plan confirmed every requested state but returned a blocked verdict; its minimal positive-evidence plan passed 5/5.
+- Detailed and minimal workflow-map runs both confirmed the requested visible evidence but returned blocked verdicts. This remains documented as an external TestSprite verdict mismatch; no app change was warranted.
 
 Plan design rationale: [docs/TESTSPRITE_PLAN_NOTES.md](docs/TESTSPRITE_PLAN_NOTES.md)
 

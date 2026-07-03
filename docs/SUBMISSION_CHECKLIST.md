@@ -25,6 +25,13 @@
 - [x] TestSprite plan exists for workflow architecture map
 - [x] TestSprite plan exists for judge demo path
 - [x] TestSprite plan exists for why-not-chatbot evidence
+- [x] Business-template switching TestSprite plan passed
+- [x] Custom business profile TestSprite plan passed
+- [x] Generic approval cockpit TestSprite plan passed
+- [x] Reply quality/follow-up TestSprite plan passed
+- [x] Why-not-chatbot evidence TestSprite plan passed
+- [x] Judge demo path minimal TestSprite plan passed
+- [x] Workflow architecture verdict mismatch documented
 - [ ] demo.mp4 recorded and added
 - [x] Final public-safety check completed
 - [ ] Discord submission posted

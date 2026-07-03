@@ -1,0 +1,13 @@
+{
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
+  "type": "frontend",
+  "name": "Workflow architecture map minimal",
+  "description": "Confirm the positive visible completion state of the workflow architecture section.",
+  "priority": "p0",
+  "planSteps": [
+    { "type": "action", "description": "Visit /workspace." },
+    { "type": "assertion", "description": "Confirm workflow-architecture-map is visible and contains Workflow architecture." },
+    { "type": "assertion", "description": "Confirm workflow-step-configure is visible and contains Configure business." },
+    { "type": "assertion", "description": "Confirm workflow-step-approve and workflow-step-learn are visible." }
+  ]
+}

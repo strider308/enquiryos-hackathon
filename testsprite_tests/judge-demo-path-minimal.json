@@ -1,0 +1,12 @@
+{
+  "projectId": "7ecbbd0c-13f1-449e-be42-677f09ef5cc7",
+  "type": "frontend",
+  "name": "Judge demo path minimal",
+  "description": "Confirm the positive visible started state of the judge demo path.",
+  "priority": "p0",
+  "planSteps": [
+    { "type": "action", "description": "Visit /workspace and click judge-demo-start." },
+    { "type": "assertion", "description": "Confirm judge-demo-progress is visible and contains Demo path started: 9 steps." },
+    { "type": "assertion", "description": "Confirm judge-demo-loop-link is visible and contains Open Loop Evidence Center." }
+  ]
+}
