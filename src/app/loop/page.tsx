@@ -112,6 +112,7 @@ const loops = [
   ["Loop 010", "Vertical examples generalized into configurable small-business templates"],
   ["Loop 011", "Judge-facing workflow, demo-path, USP, and safety evidence added"],
   ["Loop 012", "Generic workflow and judge evidence deployed and verified; verdict mismatches documented"],
+  ["Loop 013", "Final demo video and submission package added"],
 ];
 
 export default function LoopEvidencePage() {
@@ -172,7 +173,7 @@ export default function LoopEvidencePage() {
 
       <section className="mt-12 rounded-2xl bg-white p-7">
         <h2 className="text-2xl font-bold">Repository evidence</h2>
-        <p className="mt-3 text-stone-600">README.md and LOOP.md are included in the public repository.</p>
+        <p className="mt-3 text-stone-600">README.md, LOOP.md, and demo.mp4 are included in the public repository. The final submission package is ready.</p>
         <div className="mt-5 flex flex-wrap gap-3">
           <span className="rounded-lg border border-stone-300 px-4 py-2 font-semibold">README.md</span>
           <span className="rounded-lg border border-stone-300 px-4 py-2 font-semibold">LOOP.md</span>

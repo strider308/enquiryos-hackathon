@@ -103,3 +103,10 @@ Chronological record of the Codex build, Vercel deployment, and live TestSprite 
 - Failure found: Workflow-map and detailed judge-path runs returned blocked verdicts even though their result text confirmed the requested visible evidence. The workflow minimal run was also blocked despite 2/2 passed.
 - Fix applied: No app fix was required. Added minimal positive-evidence plans; the judge-path minimal plan passed, while the workflow mismatch remained external and documented.
 - Result: Five original plans passed directly, judge-path has passing minimal evidence, and the workflow-map verdict mismatch remains transparently recorded.
+
+## Loop 013
+- Agent changed: Added final demo video and final submission package updates.
+- TestSprite ran: Not in this loop — this loop packages the already verified live evidence.
+- Failure found: None.
+- Fix applied: None.
+- Result: Final submission package is ready with demo.mp4, public repo, live URL, TestSprite evidence, and transparent mismatch documentation.

@@ -32,6 +32,12 @@
 - [x] Why-not-chatbot evidence TestSprite plan passed
 - [x] Judge demo path minimal TestSprite plan passed
 - [x] Workflow architecture verdict mismatch documented
-- [ ] demo.mp4 recorded and added
-- [x] Final public-safety check completed
+- [x] demo.mp4 recorded/generated from real app clips/screenshots and added
+- [x] README final submission links complete
+- [x] SUBMISSION_POST final text ready
+- [x] Public repo pushed
+- [x] Live URL verified
+- [x] TestSprite evidence recorded
+- [x] Mismatch notes preserved
+- [x] Final public safety check passed
 - [ ] Discord submission posted

@@ -152,10 +152,10 @@ enquiryos-hackathon/
 ├─ src/                 # Application code
 ├─ testsprite_tests/    # TestSprite frontend plans
 ├─ README.md
-└─ demo.mp4             # Added after the final recording
+└─ demo.mp4             # Final demo made from real app footage/screenshots
 ```
 
-`demo.mp4 will be added after the final recording.`
+`demo.mp4` is included in this repository.
 
 ## TestSprite Evidence
 
@@ -230,7 +230,11 @@ Current local result: all commands pass; Vitest reports 25/25 tests.
 
 ## Demo Video
 
-`demo.mp4 will be added after the final recording.`
+[`demo.mp4`](demo.mp4) was created from real EnquiryOS app clips and screenshots.
+
+- Live demo: https://enquiryos-hackathon.vercel.app
+- Loop Evidence Center: https://enquiryos-hackathon.vercel.app/loop
+- The video shows configurable business templates, a custom business profile, the `configure → classify → draft → edit → approve → learn` loop, the owner approval cockpit, reply quality and follow-up timeline, missed-lead audit, why-not-chatbot evidence, TestSprite evidence, and transparent mismatch handling.
 
 Use [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) for the 60–90 second recording.
 
@@ -240,7 +244,7 @@ Use [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) for the 60–90 second recording.
 - [x] Public repo ready
 - [x] TestSprite evidence ready
 - [x] LOOP.md ready
-- [ ] demo.mp4 pending
+- [x] demo.mp4 included
 
 ## Public Safety
 
